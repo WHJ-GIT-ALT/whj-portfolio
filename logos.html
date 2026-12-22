@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#030911">
+  <title>标志设计 · 王昊杰</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="loader.css?v=flow-5">
+  <script src="loader.js?v=flow-5" defer></script>
+  <style>
+    html{color-scheme:dark;background:#030911;scrollbar-color:#426172 #030911}
+    body{margin:0}
+    .manual{width:min(100%,1540px,152vh);margin:auto}
+    .manual img{width:100%;height:auto;display:block;user-select:none;background:#101620}
+    @media(max-aspect-ratio:17/10){
+      .manual {padding-top:calc(48px + 2 * max(16px,2.5vmin,env(safe-area-inset-top)))}
+    }
+  </style>
+  <link rel="stylesheet" href="return-control.css?v=2">
+</head>
+<body class="is-loading identity-page" aria-busy="true">
+  <div class="site-loader" id="siteLoader" role="status" aria-label="作品加载中"></div>
+  <main class="manual"></main>
+  <a class="surface" href="index.html?entry=logos#seabed" aria-label="返回海底">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" width="22" height="22"><path d="m11 5-7 7 7 7M4 12h16"/></svg>
+  </a>
+  <script>
+    const guides = new Map([['beer',['牛啤啤酒',10]],['spark',['火花联盟 · SheSpark Alliance',17]],['future',['未来数智',14]]]);
+    const work = new URLSearchParams(location.search).get('work');
+    const key = guides.has(work) ? work : 'beer';
+    const [name,count] = guides.get(key);
+    const manual = document.querySelector('.manual');
+    document.title = name + ' · 标志设计 · 王昊杰';
+    manual.setAttribute('aria-label',name + '品牌规范');
+    for (let page=1; page<=count; page++) {
+      const img = new Image(1920,1080);
+      img.alt = name + ' · 第 ' + page + ' 页';
+      img.loading = page<=2 ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      img.draggable = false;
+      img.src = 'assets/identity/'+key+'-'+String(page).padStart(2,'0')+'.jpg';
+      manual.append(img);
+    }
+    document.querySelector('.surface').addEventListener('click',event=>{
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      location.replace(event.currentTarget.href);
+    });
+  </script>
+  <script src="quick-return.js?v=1"></script>
+</body>
+</html>

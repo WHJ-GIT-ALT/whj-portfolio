@@ -1,0 +1,179 @@
+@font-face{
+  font-family:"WHJ Pixel";
+  src:url("./whj-pixel.woff") format("woff");
+  font-weight:400;
+  font-display:swap;
+}
+/* Keep the pull on the same top edge in both views. */
+.zip-rail{
+  position:fixed;top:0;right:26px;width:54px;height:260px;
+  pointer-events:none;overflow:hidden;z-index:1200;
+}
+body:has(.zip-rail:not([hidden])) .header-actions{margin-right:60px}
+@media(max-width:760px){
+  .zip-rail{right:6px}
+  body:has(.zip-rail:not([hidden])) .header-actions{margin-right:44px}
+}
+@media(max-width:450px){
+  body:has(.zip-rail:not([hidden])) .prototype-tag span{display:none}
+  body:has(.zip-rail:not([hidden])) .topbar{padding-inline:9px}
+}
+@media(max-width:370px){
+  body:has(.zip-rail:not([hidden])) .header-actions{margin-right:39px}
+  body:has(.zip-rail:not([hidden])) .topbar nav{gap:1px}
+  body:has(.zip-rail:not([hidden])) .topbar nav a:nth-child(n){min-width:26px}
+  .zip-rail{right:0}
+}
+.zip-rail[hidden],#quickDock [hidden]{display:none!important}
+body.is-loading .zip-rail{visibility:hidden}
+body:has(.zip-tab:hover) .egg-cursor,body:has(#quickDock[open]) .egg-cursor{opacity:0!important}
+.zip-tab{
+  position:absolute;top:0;left:0;width:100%;height:84px;
+  display:flex;justify-content:center;align-items:flex-end;
+  pointer-events:auto;touch-action:none;user-select:none;
+  -webkit-tap-highlight-color:transparent;background:none;border:0;padding:0;
+  transform:translate3d(0,var(--pull,0px),0);
+  transition:transform .44s cubic-bezier(.2,1.48,.35,1);
+}
+body.overview-page .zip-tab,body.egg-cursor-active:not(.is-loading) .zip-tab{cursor:grab!important}
+body.overview-page .zip-tab:active,body.egg-cursor-active:not(.is-loading) .zip-tab:active{cursor:grabbing!important}
+.zip-tab i{
+  position:absolute;left:calc(50% - 8px);top:-240px;bottom:48px;width:16px;
+  background:repeating-linear-gradient(#e8f4ff 0 3px,#8da2be 3px 5px,transparent 5px 10px) left top / 7px 100% no-repeat,
+    repeating-linear-gradient(transparent 0 5px,#e8f4ff 5px 8px,#8da2be 8px 10px) right top / 7px 100% no-repeat,#172640;
+  border-inline:2px solid #172640;pointer-events:none;
+}
+.zip-tab svg{width:40px;height:68px;position:relative;filter:drop-shadow(0 3px 0 #101c3033);pointer-events:none}
+.zip-tab.dragging,.zip-rail.in-flight,.zip-rail.in-flight .zip-tab{transition:none}
+.zip-tab:focus-visible{outline:2px dashed #ff7c35;outline-offset:-3px}
+html:has(.overview-page #quickDock[open]){scrollbar-gutter:auto}
+#quickDock{
+  --print:#132e26;--accent:#bd461f;--quiet:#476159;
+  --type:"WHJ Pixel",monospace;
+  --line:clamp(68px,12dvh,126px);
+  font-synthesis:none;
+  position:fixed;inset:0;z-index:94;width:100%;height:100%;max-width:none;max-height:none;
+  padding:0;border:none;margin:0;overflow:hidden;isolation:isolate;
+  overscroll-behavior:contain;user-select:none;color-scheme:light;
+  color:var(--print);background:transparent;font-family:var(--type);
+}
+#quickDock::backdrop{background:transparent}
+#quickDock.preview:not([open]){display:block;pointer-events:none}
+.zip-sheet{position:absolute;inset:-70px 0 0;background:white;box-shadow:0 12px 30px #01191033}
+.zip-center{
+  position:absolute;inset:70px 0 0;overflow:auto;overscroll-behavior:contain;
+  display:grid;justify-items:center;align-items:safe center;
+  padding:clamp(54px,8dvh,112px) 0;
+}
+
+.zip-page{
+  width:min(72vw,880px);border-bottom:2px solid var(--print);
+  padding-bottom:clamp(18px,3.2dvh,42px);
+}
+.zip-heading{
+  display:flex;align-items:baseline;justify-content:space-between;
+  padding-bottom:22px;border-bottom:3px solid var(--print);
+  font-size:clamp(16px,1.55vw,22px);letter-spacing:.11em;
+}
+.zip-heading [lang]{font-size:clamp(12px,1.05vw,15px);letter-spacing:.08em}
+#quickDock [data-screen]{padding:clamp(18px,3.2dvh,42px) 0 0;margin:0;background:none}
+#quickDock h2{
+  display:flex;align-items:baseline;gap:clamp(14px,2.1vw,32px);
+  font:400 clamp(32px,min(4.5vw,7dvh),64px)/1.12 var(--type);letter-spacing:.08em;
+  margin:1.8dvh 0 2.7dvh;
+}
+#quickDock h2 em{color:var(--accent);font:normal .42em/1 var(--type);text-transform:uppercase}
+#quickDock :is(button:not(.zip-tab),a){
+  background:none;color:inherit;border:0;margin:0;font:inherit;text-decoration:none;
+  padding:0;text-align:left;cursor:pointer!important;-webkit-tap-highlight-color:transparent;
+}
+#quickDock :is(a,button:not(.zip-tab)):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#quickDock :is(.zip-choices,.zip-address)>:is(a,button){
+  display:flex;align-items:center;gap:clamp(12px,1.5vw,26px);width:100%;
+  height:var(--line);line-height:1;transition:color .2s;
+}
+.zip-choices b,.zip-address span{
+  font-size:clamp(24px,min(3.2vw,4.9dvh),42px);font-weight:400;letter-spacing:.1em;
+  transition:transform .22s steps(4);
+}
+.zip-choices small{
+  font-size:clamp(13px,1.25vw,18px);color:var(--quiet);letter-spacing:.05em;
+  text-transform:uppercase;transform:translateY(.32em);
+}
+#quickDock :is(.zip-choices,.zip-address)>:is(a,button)::after{
+  content:"";flex:1;height:2px;min-width:10px;
+  background:repeating-linear-gradient(90deg,#6c807a 0 2px,transparent 2px 9px);
+  transform:translateY(.4em);
+}
+.zip-choices span,.zip-address strong{order:1}
+.zip-choices span{font-size:clamp(24px,min(2.65vw,4.3dvh),36px);color:var(--accent);letter-spacing:.02em}
+#quickDock :is(.zip-choices,.zip-address)>:is(a,button):is(:hover,:focus-visible),
+#quickDock .zip-back:is(:hover,:focus-visible){color:var(--accent)}
+#quickDock .zip-choices>:is(:hover,:focus-visible) b{transform:translateX(5px)}
+#quickDock button.zip-back{
+  display:block;height:var(--line);font-weight:400;font-size:clamp(16px,1.5vw,23px);letter-spacing:.14em;
+  text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px;
+}
+.zip-samples{
+  display:flex;width:4.4em;justify-content:space-between;align-items:center;
+}
+.zip-samples canvas{width:1.28em;height:1.28em}
+.zip-marks{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  padding-block:clamp(10px,2.5dvh,28px);
+}
+#quickDock .zip-marks a{
+  display:grid;justify-items:center;gap:clamp(8px,2dvh,18px);
+  text-align:center;align-items:center;
+}
+.zip-marks b{
+  display:grid;place-items:center;font-weight:400;
+  width:min(17vw,24dvh,176px);aspect-ratio:1;
+  transition:transform .2s steps(4);
+}
+.zip-marks canvas{width:100%;height:auto;image-rendering:pixelated}
+.zip-marks span{font-size:clamp(15px,1.7vw,22px);color:var(--accent)}
+.zip-marks a:is(:hover,:focus-visible) b{transform:translateY(-7px)}
+.zip-marks a:active b{transform:translateY(1px)}
+.zip-address{position:relative}
+.zip-address strong{
+  font:normal clamp(14px,1.6vw,22px)/1.25 var(--type);
+  user-select:text!important;-webkit-user-select:text!important;
+}
+.zip-address output{position:absolute;right:0;top:100%;line-height:var(--line);font-size:16px;color:var(--accent)}
+
+@media(max-width:760px){
+  .zip-rail{width:46px}
+  .zip-tab{height:66px}
+  .zip-tab i{bottom:37px}
+  .zip-tab svg{height:51px;width:30px}
+  .zip-page{width:86vw}
+  .zip-center{padding:84px 0 54px}
+  .zip-heading{letter-spacing:.055em;font-size:16px;padding-bottom:16px}
+  .zip-heading [lang]{font-size:clamp(9px,2.55vw,12px);letter-spacing:0}
+  #quickDock h2{font-size:clamp(30px,9vw,48px);gap:14px}
+  #quickDock :is(.zip-choices,.zip-address)>:is(a,button){gap:clamp(8px,2.5vw,14px)}
+  .zip-choices b,.zip-address span{font-size:clamp(19px,5.85vw,30px);letter-spacing:.07em}
+  .zip-choices small{font-size:clamp(10px,2.9vw,14px);letter-spacing:0}
+  .zip-choices span{font-size:clamp(18px,5.1vw,28px)}
+  .zip-marks b{width:min(24vw,23dvh)}
+  .zip-marks{padding-block:5dvh}
+  .zip-address strong{font-size:clamp(12px,3.55vw,20px)}
+}
+@media(max-width:360px){
+  .zip-heading{font-size:14px}
+  .zip-heading [lang]{font-size:8px}
+}
+@media(max-height:600px) and (min-aspect-ratio:1/1){
+  #quickDock{--line:12dvh}
+  .zip-center{padding:7dvh 0}
+  .zip-page{width:min(70vw,850px);padding-bottom:2dvh}
+  .zip-heading{font-size:14px;padding-bottom:8px}
+  .zip-heading [lang]{font-size:10px}
+  #quickDock h2{font-size:9dvh;margin:1dvh 0 2dvh}
+  .zip-choices b,.zip-address span,.zip-choices span{font-size:5.3dvh}
+  .zip-address strong{font-size:min(2.5vw,16px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .zip-tab,.zip-choices b,.zip-marks b,#quickDock :is(.zip-choices,.zip-address)>:is(a,button){transition:none}
+}

@@ -1,0 +1,80 @@
+.overview-page { overflow-x:clip; }
+/* Keep the sticky dive camera attached to the viewport under the loading curtain. */
+.overview-page.is-loading {overflow:clip}
+html:has(.overview-page.is-loading) {overflow-y:hidden;scrollbar-gutter:stable}
+html:has(.overview-page.in-trench:not(.is-loading)) {scrollbar-color:#35516a #020811}
+html:has(.overview-page) {overscroll-behavior-y:none}
+#main>.deep-sea {
+  position:relative;
+  margin-top:calc(-1 * var(--shared-water));
+  height:calc(368svh + var(--shared-water));
+  isolation:isolate;
+  background:linear-gradient(#060e20,#01223d 17%,#01040a 65%,#02060b);
+}
+#seabed {
+  position:absolute;
+  bottom:0;
+  height:100vh;height:100dvh;
+  left:0;right:0;
+  pointer-events:none;
+}
+.dive-camera {
+  height:100vh;height:100dvh;
+  position:sticky;top:0;
+  overflow:clip;
+  background:#060e20;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.ocean { display:block;width:100%;height:100%;pointer-events:none; }
+.relic {
+  position:absolute;
+  left:0;top:0;
+  visibility:hidden;
+  border-radius:40%;
+  appearance:none;background:none;border:0;padding:0;margin:0;
+  touch-action:none;
+  -webkit-user-drag:none;
+}
+.relic::before {
+  content:"";position:absolute;inset:0 0 auto;
+  height:calc(100% + var(--reach,0px));
+  transform:translate3d(var(--float-x,0px),var(--float-y,0px),0);
+  border-radius:30%;
+}
+.relic:focus-visible {outline:1px solid #a3edff;outline-offset:8px}
+.relic:not(:empty) {display:grid;place-items:center;color:#c2f3ff;text-align:center}
+.overview-page .topbar {
+  transition:opacity .48s,transform .5s,background .4s,border-color .4s;
+}
+.overview-page.in-trench .topbar:not(:has(:focus-visible)):not(:hover) {
+  opacity:0;
+  transform:translateY(-85%);
+  transition:opacity .32s ease,transform .4s .16s ease,background .4s,border-color .4s;
+}
+.overview-page.in-trench .topbar,.topbar:has([href="#seabed"][aria-current]) {
+  background:#020e1dd6;border-color:#4fbfff18;
+}
+.egg-cursor.is-plankton img {opacity:0}
+.egg-cursor.is-plankton .video-boat-cursor {opacity:0;transition:opacity .32s}
+.egg-cursor::after {
+  content:"";position:absolute;left:50%;top:50%;
+  width:7px;height:7px;
+  border-radius:50%;
+  background:#f6ffff;
+  box-shadow:0 0 5px 1px #afffff,0 0 17px 4px #29dfffcc,0 0 50px 13px #098dff55;
+  opacity:0;translate:-50% -50%;
+  transition:opacity .25s,scale .35s;
+}
+.egg-cursor.is-plankton::after {opacity:var(--sea-light,0)}
+.overview-page:has(.relic:hover) .is-plankton::after {scale:1.5}
+@media(max-width:430px){
+  .overview-page .topbar nav{gap:1.5vw}
+  .overview-page .topbar nav a:nth-child(n){font-size:12px;min-width:30px}
+  .overview-page .header-actions {gap:5px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #main>.deep-sea {height:calc(245svh + var(--shared-water))}
+  .overview-page .topbar {transition:none!important}
+}

@@ -1,0 +1,75 @@
+/* The sand darkens into the water below it. No extra scrolling surface. */
+.dive-camera::after {
+  content:"";position:absolute;inset:86% 0 0;
+  background:linear-gradient(transparent,#01050b 99%);
+  opacity:var(--sand-shadow,0);pointer-events:none;
+}
+.abyss-profile {
+  isolation:isolate;position:relative;display:grid;place-items:center;
+  min-height:100vh;min-height:100dvh;
+  background:radial-gradient(ellipse 74% 52% at 50% 50%,#071728 0%,#020811 64%,#01050b 100%);
+  overflow:clip;color:#f1f3f5;
+}
+.gaze-scene {position:absolute;inset:0;pointer-events:none}
+.gaze-scene canvas {display:block;width:100%;height:100%}
+/* The resting aperture stays tappable through a blink, clear of the contact rows. */
+.eye-trigger {
+  position:absolute;left:50%;top:50%;z-index:1;
+  width:calc(1.65 * var(--eye-unit,0px));height:calc(1.08 * var(--eye-unit,0px));
+  transform:translate(-50%,-50%) rotate(-.085rad);
+  clip-path:polygon(0 53%,7% 36%,16% 21%,26% 10%,38% 3%,51% 0,
+    64% 2%,76% 8%,86% 18%,94% 31%,100% 46%,94% 61%,86% 75%,
+    76% 86%,64% 95%,51% 99%,37% 99%,24% 92%,14% 82%,6% 69%);
+  appearance:none;margin:0;border:0;padding:0;background:transparent;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+.eye-trigger:focus-visible {background:radial-gradient(ellipse closest-side,transparent 82%,#ffa34852)}
+.profile-contact {
+  position:relative;
+  display:grid;align-items:center;justify-items:center;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  row-gap:min(56svh,85vw,760px);width:min(93%,750px);
+  margin-block:42px;font-style:normal;
+}
+.profile-email {grid-column:1/-1}
+.profile-contact :is(a,button) {
+  display:grid;place-items:center;gap:clamp(9px,1.55svh,18px);
+  padding:6px 0;min-height:48px;border:0;
+  background:none;color:inherit;
+  font:400 clamp(16px,2.1vw,34px)/1.15 Arial,sans-serif;
+  transition:color .25s;
+}
+.profile-contact .profile-email {font-size:clamp(20px,2.6vw,42px)}
+.profile-contact span {
+  color:#ffac65;display:flex;align-items:center;
+  font:500 clamp(12px,1vw,16px)/1.35 "Microsoft YaHei",sans-serif;
+  letter-spacing:.35em;
+}
+.profile-contact span::before,.profile-contact span::after {
+  content:"";width:2.1em;height:1px;margin-right:1em;
+  background:linear-gradient(to right,transparent,#ff964e9c);
+}
+.profile-contact span::after {transform:scaleX(-1);margin:0 0 0 .65em}
+.profile-contact strong {font-weight:400;letter-spacing:.025em}
+.profile-contact :is(a,button):is(:hover,:focus-visible){color:#ffbe83}
+.profile-contact output {
+  position:absolute;right:0;top:calc(100% + 8px);width:50%;text-align:center;
+  font-size:13px;color:#ffbe83;
+}
+.profile-wechat.manual-copy strong {user-select:text!important;-webkit-user-select:text!important}
+.overview-page:has(.abyss-profile :is(a,button):hover) .is-plankton::after {
+  scale:1.5;background:#ffd3ad;box-shadow:0 0 10px #ff9f66,0 0 25px #ffab7288;
+}
+@media(max-height:540px) {
+  .profile-contact {margin-block:30px;row-gap:44svh}
+  .profile-contact :is(a,button) {font-size:17px;gap:5px}
+}
+@media(max-width:475px) {
+  .overview-page .topbar nav {gap:1.1vw}
+  .overview-page .topbar nav a:nth-child(n) {min-width:30px;font-size:12px}
+}
+@media(max-width:355px) {
+  .overview-page .topbar nav a:nth-child(n) {min-width:26px}
+  .overview-page .header-actions {gap:3px}
+
+}

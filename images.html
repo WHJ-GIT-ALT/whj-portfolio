@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#171717">
+  <title>图片档案 · 王昊杰</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="image-atlas.css?v=flow-6">
+  <link rel="stylesheet" href="loader.css?v=flow-5">
+  <link rel="stylesheet" href="return-control.css?v=2">
+  <script src="loader.js?v=flow-5" defer></script>
+  <script type="module" src="image-atlas.js?v=flow-6" data-atlas-script></script>
+</head>
+<body class="atlas-page is-loading" aria-busy="true">
+  <div class="site-loader" id="siteLoader" role="status" aria-label="图片档案正在加载"></div>
+  <main>
+    <div class="atlas-viewport" tabindex="0" aria-label="图片画布。长按时用指针所在的屏幕方向引导画面，松手后减速停下。点击看完整图，也可用方向键移动。">
+      <div class="atlas-wall"></div>
+      <div class="atlas-edge-motion" aria-hidden="true"></div>
+      <div class="atlas-eye" aria-hidden="true">
+        <svg viewBox="0 0 48 34" fill="none">
+          <g class="eye-lid">
+            <path d="M3 17C8 10 15 6 24 6S40 10 45 17C40 24 33 28 24 28S8 24 3 17Z" fill="#ecf6e7" stroke="#171717" stroke-width="2"/>
+            <g class="eye-gaze">
+              <circle cx="24" cy="17" r="7" fill="#79ea59"/>
+              <circle cx="24" cy="17" r="4.6" fill="#171717"/>
+              <circle cx="25.5" cy="15.4" r="1.1" fill="#fff"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <header class="atlas-bar">
+      <a href="index.html?entry=atlas#images" rel="up" aria-label="返回图片区"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 5-7 7 7 7M4 12h16"/></svg></a>
+    </header>
+    <p class="atlas-feedback visually-hidden" role="status"></p>
+  </main>
+  <dialog class="image-viewer" aria-labelledby="imageTitle">
+    <div class="viewer-dimmer" aria-hidden="true"></div>
+    <button type="button" class="viewer-close" aria-label="关闭图片" autofocus>×</button>
+    <figure>
+      <div class="viewer-photo">
+        <span class="viewer-paint" aria-hidden="true"></span>
+        <img alt="" draggable="false">
+      </div>
+      <figcaption class="visually-hidden"><span id="imageTitle"></span></figcaption>
+    </figure>
+  </dialog>
+  <script src="quick-return.js?v=1"></script>
+</body>
+</html>

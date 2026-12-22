@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#060b15">
+  <title>影厅 · 王昊杰</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="cinema.css?v=projection-1">
+  <link rel="stylesheet" href="loader.css?v=flow-5">
+  <link rel="stylesheet" href="return-control.css?v=2">
+  <script src="web-stream.js" defer></script>
+  <script src="loader.js?v=flow-5" defer></script>
+  <script src="cinema.js?v=projection-1" defer></script>
+</head>
+<body class="cinema-page is-loading" aria-busy="true">
+  <div class="site-loader" id="siteLoader" role="status" aria-label="影厅正在加载"></div>
+  <main class="cinema-stage" aria-label="影厅">
+    <div class="auditorium">
+      <img class="auditorium-photo" src="assets/cinema-center-seat-v2.png" alt="" width="1672" height="941" fetchpriority="high" draggable="false">
+      <canvas class="reflected-light" width="16" height="9" aria-hidden="true"></canvas>
+      <section class="cinema-screen" aria-label="放映银幕" data-state="loading">
+        <video playsinline preload="auto" aria-labelledby="filmTitle"></video>
+        <div class="screen-buffer" aria-hidden="true"></div>
+        <button class="retry" hidden>重新加载影片</button>
+        <button type="button" class="switch previous" aria-label="上一部" aria-keyshortcuts="ArrowLeft">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
+        <button type="button" class="switch next" aria-label="下一部" aria-keyshortcuts="ArrowRight">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+        <div class="transport">
+          <input class="seek" type="range" min="0" max="1" value="0" step="0.1" aria-label="影片进度">
+          <button type="button" class="toggle-play" aria-label="播放">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-icon" d="M6 4v16l13-8Z"/><path class="pause-icon" d="M8 5v14m8-14v14"/></svg>
+          </button>
+          <span id="filmTitle" aria-live="polite"></span>
+          <span class="time"></span>
+          <button type="button" class="sound" aria-label="静音">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="on-icon" d="M16 8q3 4 0 8m3-11q5 7 0 14"/><path class="mute-icon" d="m16 10 5 5m0-5-5 5"/></svg>
+          </button>
+          <button type="button" class="expand" aria-label="全屏">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+          </button>
+        </div>
+      </section>
+    </div>
+    <a class="cinema-back" href="index.html?entry=cinema" aria-label="返回视频区">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m11 5-7 7 7 7M4 12h16"/>
+      </svg>
+    </a>
+  </main>
+  <script src="quick-return.js?v=1"></script>
+</body>
+</html>

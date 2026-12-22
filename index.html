@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081811">
+  <title>王昊杰 · AI视觉设计师</title>
+  <link rel="icon" href="favicon.svg">
+  <meta name="description" content="王昊杰的 AI 视觉创作现场。进入绿色纵深空间，探索图片、影像与标志设计。">
+  <link rel="stylesheet" href="loader.css?v=flow-5">
+  <script src="loader.js?v=flow-5" defer></script>
+  <style>
+    :root{color-scheme:dark;--bg:#0a0e11;--surface:#131b1d;--line:#34403e;--ink:#f1f1e9;--muted:#a7b5b0;--lime:#c8ed7c;--violet:#b3a5ff;--blue:#93cdec;font-family:Inter,"Microsoft YaHei",system-ui,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden}button,a{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:5px}img{display:block;max-width:100%}.wrap{width:min(1470px,calc(100% - 72px));margin:auto}.skip{position:absolute;top:-80px;left:20px;background:#fff;color:#000;padding:12px;z-index:99}.skip:focus{top:16px}
+    .topbar{height:78px;position:fixed;z-index:50;top:0;inset-inline:0;display:flex;align-items:center;justify-content:space-between;padding:0 36px;border-bottom:1px solid #ffffff1a;background:#0a0e11bb;backdrop-filter:blur(18px)}.brand{font-size:26px;font-weight:800;letter-spacing:-.09em}.brand i{font-style:normal;color:var(--lime)}.topbar nav{display:flex;gap:clamp(18px,3vw,48px);align-items:center}.topbar nav a{font-size:13px;color:#d1ddd8}.topbar nav a:hover{color:var(--lime)}.prototype-tag{border:1px solid #ffffff3d;border-radius:100px;padding:7px 12px;color:#a9b7b2;font-size:11px;letter-spacing:.08em}
+    .eyebrow{font-size:12px;letter-spacing:.18em;color:var(--lime);text-transform:uppercase}.lead{font-family:"Noto Serif CJK SC","Songti SC","SimSun",serif;font-weight:400;letter-spacing:-.06em;line-height:1.06}.overview{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,.94fr);align-items:center;gap:4vw;padding-top:110px;padding-bottom:82px;position:relative}.overview:before{content:"";position:absolute;inset:19% -22% auto auto;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(circle,#a1bb6640,transparent 62%);filter:blur(55px);pointer-events:none}.overview-copy{position:relative;z-index:2}.overview h1{font-size:clamp(64px,8.5vw,144px);max-width:900px;margin:24px 0 30px}.overview h1 em{color:var(--lime);font-style:normal}.overview-text{max-width:440px;color:var(--muted);font-size:17px;line-height:1.8}.overview-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:42px}.overview-links a{min-width:115px;padding:12px 18px;border:1px solid #ffffff4a;border-radius:100px;text-align:center;font-size:13px;transition:background .25s,color .25s,transform .25s}.overview-links a:hover{background:var(--lime);color:#111;transform:translateY(-3px)}.overview-art{height:min(70vh,660px);min-height:500px;position:relative;z-index:1}.hero-poster{position:absolute;overflow:hidden;border:7px solid #192224;box-shadow:0 24px 90px #0008;background:#182421}.hero-poster img,.hero-film img{width:100%;height:100%;object-fit:cover}.hero-poster.one{width:32%;aspect-ratio:9/16;left:1%;top:12%;transform:rotate(-8deg)}.hero-poster.two{width:32%;aspect-ratio:9/16;right:5%;top:1%;transform:rotate(7deg)}.hero-poster.three{width:32%;aspect-ratio:9/16;right:16%;bottom:0;transform:rotate(-6deg)}.hero-film{position:absolute;left:16%;top:29%;width:69%;aspect-ratio:16/9;border:8px solid #e6eddf;background:#dfece6;transform:rotate(4deg);box-shadow:0 28px 90px #000a;overflow:hidden}.hero-film:after{content:"MOTION / 16:9";position:absolute;left:11px;bottom:9px;background:#0b1514dc;padding:7px 10px;font-size:10px;letter-spacing:.15em}.hero-stamp{position:absolute;z-index:5;right:2%;bottom:12%;width:120px;height:120px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--lime);background:#0e1713e8;color:var(--lime);text-align:center;font-size:13px;line-height:1.35;transform:rotate(12deg)}
+    .section{position:relative;padding:160px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:55px}.section-head h2{font-size:clamp(52px,7vw,116px);margin:10px 0 0}.section-head p{max-width:340px;color:var(--muted);font-size:16px;line-height:1.75}.section-head .eyebrow{margin:0}.section-head em{font-style:normal}
+    .images-section{background:#111817}.images-section .section-head em{color:var(--lime)}.image-field{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,32px);align-items:start;min-height:1080px}.image-card{margin:0;position:relative;aspect-ratio:9/16;overflow:hidden;background:#1e2924;transform:translateY(var(--offset,0));transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;box-shadow:0 20px 60px #0005}.image-card:nth-child(2){--offset:140px}.image-card:nth-child(3){--offset:35px}.image-card:nth-child(4){--offset:220px}.image-card:nth-child(5){--offset:-85px}.image-card:nth-child(6){--offset:65px}.image-card:nth-child(7){--offset:-120px}.image-card:nth-child(8){--offset:35px}.image-card:hover{transform:translateY(calc(var(--offset,0px) - 15px)) rotate(-1deg);box-shadow:0 40px 90px #0009}.image-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}.image-card:hover img{transform:scale(1.07)}.image-card figcaption{position:absolute;inset:auto 0 0;padding:55px 16px 17px;background:linear-gradient(transparent,#07110ddb);font-size:13px;line-height:1.5}.image-card figcaption small{display:block;color:var(--lime);margin-bottom:5px;font-size:10px;letter-spacing:.12em}
+    @media(max-width:1000px){.overview{grid-template-columns:1fr;padding-top:140px}.overview-art{height:520px;min-height:0;max-width:650px;width:100%;margin:0 auto}.image-field{grid-template-columns:repeat(3,1fr);min-height:auto;padding-bottom:100px}.image-card:nth-child(n){--offset:0px}.image-card:nth-child(3n+2){--offset:55px}}
+    @media(max-width:700px){.wrap{width:calc(100% - 36px)}.topbar{height:64px;padding:0 18px}.topbar nav{gap:16px}.topbar nav a:nth-child(2),.prototype-tag{display:none}.overview{padding-top:100px;padding-bottom:90px;min-height:auto}.overview h1{font-size:clamp(55px,15vw,94px);margin:18px 0}.overview-text{font-size:15px}.overview-links{margin-top:26px}.overview-links a{min-width:94px;font-size:12px;padding:11px}.overview-art{height:350px}.hero-stamp{width:80px;height:80px;font-size:10px}.hero-film{border-width:5px}.hero-poster{border-width:4px}.section{padding:100px 0}.section-head{display:block;margin-bottom:32px}.section-head h2{font-size:clamp(47px,12vw,80px)}.section-head p{font-size:15px;margin-top:18px}.image-field{grid-template-columns:repeat(2,1fr);gap:12px;padding-bottom:48px}.image-card:nth-child(n){--offset:0px}.image-card:nth-child(2n){--offset:38px}.image-card figcaption{padding:40px 9px 10px;font-size:11px}}
+    .image-card{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,opacity .75s ease,translate .75s cubic-bezier(.2,.8,.2,1)}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+  </style>
+  <link rel="stylesheet" href="green-room.css?v=water-motion-3">
+  <link rel="stylesheet" href="abyss.css?v=review-2">
+  <link rel="stylesheet" href="video-section.css?v=fluid-film-3">
+  <script src="green-room.js?v=water-motion-1" defer></script>
+  <script src="abyss.js?v=flow-6" defer></script>
+  <script src="image-atlas-entry.js?v=flow-6" type="module"></script>
+  <script src="image-grid.js?v=flow-5" defer></script>
+  <link rel="stylesheet" href="deep-sea.css?v=lift-only-1">
+  <script src="deep-sea.js?v=flow-5" type="module"></script>
+  <script src="egg-cursor.js?v=flow-5" type="module"></script>
+  <link rel="stylesheet" href="abyss-profile.css?v=eye-return-1">
+  <script src="abyss-profile.js?v=flow-5" type="module"></script>
+  <link rel="stylesheet" href="pixel-dock.css?v=print-4">
+  <script type="module" src="pixel-dock.js?v=print-4"></script>
+  <style id="prevent-page-selection">*{-webkit-user-select:none;user-select:none}input,textarea,select,[contenteditable="true"],[contenteditable=""]{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none;user-drag:none}</style>
+</head>
+<body class="overview-page is-loading" aria-busy="true">
+  <div class="site-loader" id="siteLoader" role="status" aria-live="polite" aria-label="王昊杰个人网站正在加载"></div>
+
+  <a class="skip" href="#main">跳到内容</a>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="回到顶部">WHJ<i>.</i></a>
+    <nav aria-label="页面导航"><a href="#images">图片</a><a href="#videos">视频</a><a href="#seabed">标志</a><a href="#profile">联系</a></nav>
+    <div class="header-actions">
+      <a class="prototype-tag" href="portfolio.html" aria-label="完整作品集"><span>完整</span>作品集</a>
+    </div>
+  </header>
+  <div class="zip-rail" hidden>
+    <button type="button" class="zip-tab" aria-label="下拉展开目录" aria-haspopup="dialog" aria-controls="quickDock" aria-expanded="false"></button>
+  </div>
+  <dialog id="quickDock" aria-label="作品集目录">
+    <div class="zip-sheet">
+      <div class="zip-center">
+        <div class="zip-page">
+          <div class="zip-heading"><span>王昊杰作品集</span><span lang="en">WHJ &nbsp; / &nbsp; VISUAL PORTFOLIO</span></div>
+          <nav data-screen="main" aria-label="快捷入口">
+            <div class="zip-choices">
+              <a href="images.html?via=quick"><b>图片画廊</b><small lang="en">Gallery</small><span>01</span></a>
+              <a href="cinema.html?via=quick"><b>视频影厅</b><small lang="en">Cinema</small><span>02</span></a>
+              <button type="button" data-go="logos" aria-label="标志设计"><b class="zip-samples">标志设计</b><small lang="en">Logos</small><span>03</span></button>
+              <button type="button" data-go="contact"><b>联系方式</b><small lang="en">Contact</small><span>04</span></button>
+            </div>
+          </nav>
+          <nav data-screen="logos" aria-label="标志设计" hidden>
+            <h2>标志设计<em lang="en">Logos</em></h2>
+            <div class="zip-marks">
+              <a href="logos.html?work=beer&amp;via=quick" data-work="beer" aria-label="牛啤啤酒" title="牛啤啤酒"><b>牛啤啤酒</b><span>01</span></a>
+              <a href="logos.html?work=spark&amp;via=quick" data-work="spark" aria-label="火花联盟" title="火花联盟"><b>火花联盟</b><span>02</span></a>
+              <a href="logos.html?work=future&amp;via=quick" data-work="future" aria-label="未来数智" title="未来数智"><b>未来数智</b><span>03</span></a>
+            </div>
+            <button type="button" class="zip-back" data-go="main">返回</button>
+          </nav>
+          <section data-screen="contact" aria-label="联系方式" hidden>
+            <h2>联系方式<em lang="en">Contact</em></h2>
+            <div class="zip-address"></div>
+            <button type="button" class="zip-back" data-go="main">返回</button>
+          </section>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <main id="main">
+    <section class="space-hero" id="top" aria-labelledby="spaceTitle">
+      <svg class="space-canvas" data-green-room viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="space-room-core">
+        <div class="space-scan"></div><div class="space-haze"></div>
+        <div class="space-identity"><span class="space-overline">WANG HAOJIE / AI VISUAL DESIGNER</span><h1 class="space-title" id="spaceTitle">WHJ</h1><p class="space-subtitle">让画面，走得更远。</p></div>
+      </div>
+      <div class="water-effects" aria-hidden="true"></div>
+      <div class="space-caption"><strong>王昊杰</strong><small>IMAGE · MOTION · STORY</small></div>
+      <a class="space-next" href="#images" aria-label="向下浏览作品">进入作品 <span aria-hidden="true">↓</span></a>
+    </section>
+    <section class="abyss-section" id="images" aria-label="流动的影像深渊"><div class="fish-crossing-line" aria-hidden="true"></div><div class="overflow-water" aria-hidden="true"><i></i><b></b></div><div class="image-river" data-image-river><div class="river-row river-left"></div><div class="river-row river-right"></div><div class="river-row river-left"></div></div><div class="abyss-vignette" aria-hidden="true"></div><a class="image-atlas-link" href="images.html" aria-label="&#38271;&#25353; 2 &#31186;&#36827;&#20837;&#22270;&#29255;&#26723;&#26696;"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="13.5" height="14" rx="2"/><path d="M7.5 3.5h11a2 2 0 0 1 2 2V16m-17 .7 4.5-4.4 3.2 3 2.2-2.2 3.6 3.5"/></svg></a></section>
+    <section class="section videos-section" id="videos" aria-label="&#24433;&#29255;">
+      <div class="video-water" aria-hidden="true">
+        <div class="video-fin-cursor" data-video-fin>
+          <img class="video-fin-mark" src="assets/illustrations/video-shark-overhead-v1.png" width="1774" height="887" alt="" decoding="async" loading="lazy" draggable="false">
+          <canvas class="video-shark-canvas" aria-hidden="true"></canvas>
+        </div>
+      </div>
+      <div class="wrap film-content">
+        <ul class="film-grid" role="list">
+          <li>
+            <div class="film-item" tabindex="0" data-preview="assets/video-library/tea-teaser-preview-720.mp4">
+              <span class="film-frame film-preview" aria-hidden="true">
+                <span class="film-standby"><span class="film-status">&#27491;&#22312;&#21152;&#36733;&#8230;</span></span>
+                <span class="film-glitch"></span><span class="film-flash"></span>
+              </span>
+              <span class="film-label"><span class="film-index" aria-hidden="true"></span><span class="film-name">《茶经·泪》先导片</span></span>
+            </div>
+          </li>
+          <li>
+            <div class="film-item" tabindex="0" data-preview="assets/video-library/messenger-preview-720.mp4">
+              <span class="film-frame film-preview" aria-hidden="true">
+                <span class="film-standby"><span class="film-status">&#27491;&#22312;&#21152;&#36733;&#8230;</span></span>
+                <span class="film-glitch"></span><span class="film-flash"></span>
+              </span>
+              <span class="film-label"><span class="film-index" aria-hidden="true"></span><span class="film-name">《信使的一天》</span></span>
+            </div>
+          </li>
+          <li>
+            <div class="film-item" tabindex="0" data-preview="assets/video-library/ink-city-preview-720.mp4">
+              <span class="film-frame film-preview" aria-hidden="true">
+                <span class="film-standby"><span class="film-status">&#27491;&#22312;&#21152;&#36733;&#8230;</span></span>
+                <span class="film-glitch"></span><span class="film-flash"></span>
+              </span>
+              <span class="film-label"><span class="film-index" aria-hidden="true"></span><span class="film-name">《墨城》</span></span>
+            </div>
+          </li>
+          <li>
+            <div class="film-item" tabindex="0" data-preview="assets/video-library/future-home-student-preview-720.mp4">
+              <span class="film-frame film-preview" aria-hidden="true">
+                <span class="film-standby"><span class="film-status">&#27491;&#22312;&#21152;&#36733;&#8230;</span></span>
+                <span class="film-glitch"></span><span class="film-flash"></span>
+              </span>
+              <span class="film-label"><span class="film-index" aria-hidden="true"></span><span class="film-name">未来家园宣传片（学生版）</span></span>
+            </div>
+          </li>
+          <li>
+            <div class="film-item" tabindex="0" data-preview="assets/video-library/future-home-practice-preview-720.mp4">
+              <span class="film-frame film-preview" aria-hidden="true">
+                <span class="film-standby"><span class="film-status">&#27491;&#22312;&#21152;&#36733;&#8230;</span></span>
+                <span class="film-glitch"></span><span class="film-flash"></span>
+              </span>
+              <span class="film-label"><span class="film-index" aria-hidden="true"></span><span class="film-name">未来家园社会实践</span></span>
+            </div>
+          </li>
+          <li>
+            <div class="film-item" tabindex="0" data-preview="assets/video-library/color-run-preview-720.mp4">
+              <span class="film-frame film-preview" aria-hidden="true">
+                <span class="film-standby"><span class="film-status">&#27491;&#22312;&#21152;&#36733;&#8230;</span></span>
+                <span class="film-glitch"></span><span class="film-flash"></span>
+              </span>
+              <span class="film-label"><span class="film-index" aria-hidden="true"></span><span class="film-name">彩色跑活动宣传片</span></span>
+            </div>
+          </li>
+          <li>
+            <div class="film-item" tabindex="0" data-preview="assets/video-library/cordyceps-spot-preview-720.mp4">
+              <span class="film-frame film-preview" aria-hidden="true">
+                <span class="film-standby"><span class="film-status">&#27491;&#22312;&#21152;&#36733;&#8230;</span></span>
+                <span class="film-glitch"></span><span class="film-flash"></span>
+              </span>
+              <span class="film-label"><span class="film-index" aria-hidden="true"></span><span class="film-name">蛹虫草泡腾片广告</span></span>
+            </div>
+          </li>
+          <li class="film-soon">
+            <span class="film-frame"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 9H9v8m22-8h8v8m0 14v8h-8m-14 0H9v-8M18 24h12m-6-6v12"/></svg></span>
+            <span class="film-label"><span class="film-index" aria-hidden="true"></span><span class="film-name">敬请期待</span></span>
+          </li>
+        </ul>
+        <a class="cinema-exit" href="cinema.html" aria-label="从安全通道进入影厅">
+          <svg class="cinema-exit-arrow" viewBox="0 0 36 24" aria-hidden="true" focusable="false">
+            <path d="M4 12h26m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="cinema-exit-sign" viewBox="0 0 190 62" aria-hidden="true" focusable="false">
+            <rect x="3" y="3" width="184" height="56" rx="4" fill="none" stroke="currentColor" opacity=".65"/>
+            <path d="M119 11h18v40h-18m6-19h3" fill="none" stroke="currentColor" stroke-width="2.6"/>
+            <g transform="translate(13)">
+              <circle cx="74" cy="16" r="4.3" fill="currentColor"/>
+              <path d="m57 29 6-7h9l8 7h11M71 23l-7 13 12 5-4 10m-8-15-11 9H43" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </a>
+      </div>
+    </section>
+    <section class="deep-sea" id="deep" aria-label="深海 · 标志设计与灵感菇">
+      <div class="dive-camera">
+        <canvas class="ocean" aria-hidden="true"></canvas>
+        <button type="button" class="relic" data-manual="logos.html?work=beer" aria-label="牛啤啤酒标志设计" aria-description="向上提起标志或按住上方向键，浮至目标高度后进入作品"></button>
+        <button type="button" class="relic" data-manual="logos.html?work=spark" aria-label="火花联盟标志设计" aria-description="向上提起标志或按住上方向键，浮至目标高度后进入作品"></button>
+        <button type="button" class="relic" data-manual="logos.html?work=future" aria-label="未来数智标志设计" aria-description="向上提起标志或按住上方向键，浮至目标高度后进入作品"></button>
+      </div>
+      <div id="seabed" aria-hidden="true"></div>
+    </section>
+    <section id="profile" class="abyss-profile" aria-label="联系方式">
+      <div class="gaze-scene" aria-hidden="true"><canvas></canvas></div>
+      <button type="button" class="eye-trigger" aria-label="鲨鱼眼，轻点眨眼，快速连点三次回到顶部"></button>
+      <address class="profile-contact">
+        <a class="profile-email" href="mailto:b20060118whj@163.com">
+          <span>邮箱</span><strong>b20060118whj@163.com</strong>
+        </a>
+        <a href="tel:13141790971">
+          <span>电话</span><strong>131 4179 0971</strong>
+        </a>
+        <button type="button" class="profile-wechat" aria-label="复制微信号 xiaobaitu5910">
+          <span>微信</span><strong>xiaobaitu5910</strong>
+        </button>
+        <output role="status"></output>
+      </address>
+    </section>
+  </main>
+  <div class="egg-cursor" data-egg-cursor aria-hidden="true">
+    <img src="assets/illustrations/fish-egg-v4.png" alt="">
+    <span class="fish-bait"></span>
+    <svg class="video-boat-cursor" viewBox="0 0 60 42" fill="none" focusable="false">
+      <path d="M15 13h16c9 0 17 3 24 8-7 5-15 8-24 8H15c-3-5-3-11 0-16Z" fill="#8bd7ed" stroke="#122e48" stroke-width="2.3"/>
+      <path d="M17 16h15c7 0 13 2 18 5-5 3-11 5-18 5H17Z" fill="#f1fcfa"/>
+      <path d="M23 17.5h9l2 3.5-2 3.5h-9z" fill="#367796"/>
+      <path d="M18 18v6" stroke="#355d78" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <template id="fish-swimmer-template"><div class="fish-swimmer" aria-hidden="true"><canvas class="fish-pointer" width="224" height="224"></canvas></div></template>
+  <script src="film-previews.js?v=dive-2" defer></script>
+  <script src="home.js?v=water-archive-2"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

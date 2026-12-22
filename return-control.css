@@ -1,0 +1,40 @@
+/* Same target and arrow throughout the immersive sections. */
+.atlas-bar {padding:0}
+.atlas-bar a,.cinema-stage .cinema-back,.surface {
+  --inset:clamp(16px,2.5vmin,32px);
+  position:fixed;
+  z-index:4;
+  top:max(var(--inset),env(safe-area-inset-top));
+  left:max(var(--inset),env(safe-area-inset-left));
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  width:clamp(44px,5vmin,52px);
+  height:clamp(44px,5vmin,52px);
+  aspect-ratio:1;
+  color:#f0f7fb;
+  background:#061321bf;
+  border:1px solid #d8f4ff66;
+  border-radius:50%;
+  box-shadow:0 3px 14px #02081235;
+  backdrop-filter:blur(10px);
+  transition:background .2s,border-color .2s;
+  touch-action:manipulation;
+}
+.atlas-bar a {background:#091a14c9}
+:is(.atlas-bar a,.cinema-stage .cinema-back,.surface):is(:hover,:focus-visible) {
+  border-color:#e1f8ff;
+  background:#143449;
+}
+.atlas-bar a:is(:hover,:focus-visible) {background:#113a2a;border-color:#b3ffcb}
+:is(.atlas-bar a,.cinema-back,.surface) svg {
+  width:50%;height:50%;
+  fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round;
+  transition:transform .22s;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  :is(.atlas-bar a,.cinema-back,.surface):hover svg {transform:translateX(-2px)}
+}
+.atlas-bar {transition:opacity .2s ease}
+.atlas-page:has(.image-viewer[open]) .atlas-bar {opacity:0;visibility:hidden}
