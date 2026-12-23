@@ -197,7 +197,8 @@
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     video.pause();
-    location.replace(back.href);
+    if(window.whjNavigate)window.whjNavigate(back.href,true);
+    else location.replace(back.href);
   });
   updateControls();
   loadFilm(0);

@@ -361,7 +361,8 @@ function physics(m,dt){
   if(held&&!leaving&&m.up>=lift){
     leaving=true;
     rememberSeabed();
-    location.assign(m.control.dataset.manual);
+    if(window.whjNavigate)window.whjNavigate(m.control.dataset.manual);
+    else location.assign(m.control.dataset.manual);
   }
   return sat(m.up/lift);
 }
@@ -540,6 +541,7 @@ films.addEventListener('cinema:restore',()=>requestAnimationFrame(()=>{
   layout();
 }));
 window.addEventListener('site:ready',layout);
+window.addEventListener('whj:cancel',()=>{leaving=false;release()});
 window.addEventListener('pageshow',e=>{
   if(e.persisted){
     selected=null;press=null;leaving=false;keyboardLift=false;

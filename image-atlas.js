@@ -1,4 +1,4 @@
-import {createPictureViewer} from './atlas-picture-viewer.js?v=quick-hd-1';
+import {createPictureViewer} from './atlas-picture-viewer.js?v=instant-1';
 import {atlasTiles,images,measureAtlas} from './image-atlas-layout.js?v=review-2';
 
 const viewport = document.querySelector('.atlas-viewport');

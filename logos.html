@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#030911">
   <title>标志设计 · 王昊杰</title>
   <link rel="icon" href="favicon.svg">
-  <link rel="stylesheet" href="loader.css?v=quick-hd-1">
-  <script src="loader.js?v=quick-hd-1" defer></script>
+  <link rel="stylesheet" href="loader.css?v=instant-1">
+  <script src="loader.js?v=instant-1" defer></script>
   <style>
     html{color-scheme:dark;background:#030911;scrollbar-color:#426172 #030911}
     body{margin:0}
@@ -47,7 +47,8 @@
     document.querySelector('.surface').addEventListener('click',event=>{
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      location.replace(event.currentTarget.href);
+      if(window.whjNavigate)window.whjNavigate(event.currentTarget.href,true);
+      else location.replace(event.currentTarget.href);
     });
   </script>
   <script src="quick-return.js?v=1"></script>

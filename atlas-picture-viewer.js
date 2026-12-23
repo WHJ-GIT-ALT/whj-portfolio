@@ -35,7 +35,7 @@ export function createPictureViewer(viewer,motion) {
     cover.setAttribute('aria-hidden','true');
     card.append(cover);
     const animation = cover.animate(shutterFrames,{
-      duration:325,easing:'cubic-bezier(.22,.45,.46,1)',fill:'both',
+      duration:510,easing:'cubic-bezier(.48,.03,.65,1)',fill:'both',
     });
     return {
       async undo() {
@@ -76,9 +76,9 @@ export function createPictureViewer(viewer,motion) {
     viewer.showModal();
     if (!animated) return;
 
-    play(view,dimmer,[{opacity:0},{opacity:.82}],150);
-    const coatTime = Math.round(105+Math.min(55,entry.loadTime*.13));
-    const imageTime = Math.round(155+Math.min(65,entry.loadTime*.10));
+    play(view,dimmer,[{opacity:0},{opacity:.82}],245);
+    const coatTime = Math.round(155+Math.min(105,entry.loadTime*.13));
+    const imageTime = Math.round(220+Math.min(110,entry.loadTime*.10));
     await finish(play(view,paint,[{clipPath:unpainted},{clipPath:painted}],coatTime));
     if (view.closing) return;
     const reveal = play(view,image,[{clipPath:unpainted},{clipPath:painted}],imageTime);
@@ -105,11 +105,11 @@ export function createPictureViewer(viewer,motion) {
       // The coat is behind the image. Wiping the image down reveals the
       // green underneath, then clearing the coat follows the same direction.
       paint.style.clipPath = painted;
-      await finish(play(view,image,[{clipPath:imagePosition},{clipPath:unpainted}],115));
-      await finish(play(view,paint,[{clipPath:painted},{clipPath:unpainted}],100));
+      await finish(play(view,image,[{clipPath:imagePosition},{clipPath:unpainted}],190));
+      await finish(play(view,paint,[{clipPath:painted},{clipPath:unpainted}],155));
       await Promise.all([
         view.effect.undo(),
-        finish(play(view,dimmer,[{opacity:Number(dimOpacity)},{opacity:0}],155)),
+        finish(play(view,dimmer,[{opacity:Number(dimOpacity)},{opacity:0}],260)),
       ]);
     } else {
       await view.effect.undo();
@@ -131,7 +131,7 @@ export function createPictureViewer(viewer,motion) {
         const entry = requested;
         const effect = drop(entry.card);
         // Give the rolling screen a visible head start even for cached files.
-        const lead = motion.matches ? Promise.resolve() : new Promise(resolve=>setTimeout(resolve,85));
+        const lead = motion.matches ? Promise.resolve() : new Promise(resolve=>setTimeout(resolve,180));
         const ready = await Promise.race([
           Promise.all([entry.ready,lead]).then(([loaded])=>loaded),
           entry.cancelled,

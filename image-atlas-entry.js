@@ -20,8 +20,8 @@
     for (const [rel,href] of [
       ['prefetch',link.href],
       ['prefetch','image-atlas.css?v=flow-6'],
-      ['modulepreload','image-atlas.js?v=quick-hd-1'],
-      ['modulepreload','atlas-picture-viewer.js?v=quick-hd-1'],
+      ['modulepreload','image-atlas.js?v=instant-1'],
+      ['modulepreload','atlas-picture-viewer.js?v=instant-1'],
     ]) {
       const resource = document.createElement('link');
       resource.rel = rel;
@@ -35,10 +35,12 @@
   gallery.addEventListener('pointerdown',prepare,{passive:true,once:true});
   link.addEventListener('focus',prepare,{once:true});
 
+  const go=()=>window.whjNavigate?window.whjNavigate(link.href):location.assign(link.href);
+  window.addEventListener('whj:cancel',()=>{overlay?.remove();overlay=undefined});
   async function enter(point) {
     if (overlay) return;
     prepare();
-    if (motion.matches) { location.assign(link.href); return; }
+    if (motion.matches) { go(); return; }
     overlay = document.createElement('div');
     overlay.className = 'atlas-portal';
     overlay.setAttribute('aria-hidden','true');
@@ -50,7 +52,7 @@
     document.body.append(overlay);
     const animation = iris.getAnimations()[0];
     await animation?.finished.catch(() => {});
-    location.assign(link.href);
+    go();
   }
 
   gallery.addEventListener('gallerymaxspeed',event=>{ void enter(event.detail); });

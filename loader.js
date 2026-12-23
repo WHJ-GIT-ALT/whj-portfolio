@@ -31,7 +31,7 @@
     const a=localLink(e);if(!a)return;
     const url=new URL(a.href);url.hash='';
     const files=[url.href];
-    if(url.pathname.endsWith('/cinema.html'))files.push('assets/cinema-center-seat-v2.png','cinema.css?v=hd-1','cinema.js?v=hd-1','web-stream.js?v=hd-1');
+    if(url.pathname.endsWith('/cinema.html'))files.push('assets/cinema-center-seat-v2.png','cinema.css?v=hd-1','cinema.js?v=instant-1','web-stream.js?v=hd-1');
     for(const file of files){
       if(warmed.has(file))continue;
       warmed.add(file);
@@ -40,14 +40,87 @@
     }
   }
   for(const type of ['pointerover','focusin','pointerdown'])document.addEventListener(type,warm,{passive:true});
-  function resetPending(){document.querySelectorAll('[data-whj-pending]').forEach(a=>a.removeAttribute('data-whj-pending'))}
-  addEventListener('pageshow',resetPending);
-  document.addEventListener('click',e=>{
-    if(e.button||e.metaKey||e.altKey||e.shiftKey||e.ctrlKey)return;
-    const a=localLink(e);if(!a||a.classList.contains('image-atlas-link'))return;
-    resetPending();a.setAttribute('data-whj-pending','');
-    setTimeout(()=>a.removeAttribute('data-whj-pending'),4000)
+  // Reuse the actual, already drawn first frame. No fetch or animation runs at rest.
+  const transitKey='whj-navigation';
+  const routeKey=url=>url.pathname.replace(/(?:index)?\.html$/,'')+url.search;
+  const transitTime=start=>Math.max(0,(Date.now()-start)/1000);
+  const transitProgress=t=>.025+.57*(1-Math.exp(-t/2));
+  let resume=0, pending=null;
+  try {
+    const prev=JSON.parse(sessionStorage.getItem(transitKey));
+    sessionStorage.removeItem(transitKey);
+    if(prev?.route===routeKey(location) && transitTime(prev.start)<120 &&
+       performance.getEntriesByType('navigation')[0]?.type==='navigate')resume=prev.start;
+  } catch {}
+
+  function standby(){
+    siteLoader.remove();
+    siteLoader.classList.remove('is-turning','is-revealing');
+    siteLoader.dataset.flow='route';
+    siteLoader.dataset.mode='standby';
+    layout();
+    render(0,transitProgress(0));
+  }
+  function clearDeparture(){
+    if(!pending)return;
+    cancelAnimationFrame(pending.frame);
+    clearTimeout(pending.fallback);
+    clearTimeout(pending.watchdog);
+    removeEventListener('resize',layout);
+    pending=null;
+    standby();
+  }
+  function cancelDeparture(){
+    if(!pending)return;
+    clearDeparture();
+    try{sessionStorage.removeItem(transitKey)}catch{}
+    dispatchEvent(new Event('whj:cancel'));
+  }
+  function navigate(href,replace=false){
+    if(pending)return;
+    const url=new URL(href,location.href);
+    const move=()=>replace?location.replace(url.href):location.assign(url.href);
+    if(document.hidden || siteLoader.dataset.mode!=='standby'){move();return}
+    const job=pending={start:Date.now()};
+    siteLoader.dataset.mode='departing';
+    // The shortcut sheet is a modal dialog in the browser's top layer.
+    (document.querySelector('dialog[open]')||document.body).append(siteLoader);
+    addEventListener('resize',layout);
+    function leave(){
+      if(job!==pending||job.sent)return;
+      job.sent=true;
+      try{sessionStorage.setItem(transitKey,JSON.stringify({route:routeKey(url),start:job.start}))}catch{}
+      try{move()}catch(error){cancelDeparture();throw error}
+    }
+    function tick(){
+      if(job!==pending)return;
+      if(!job.sent)setTimeout(leave,0);
+      if(!motionOff){
+        const t=transitTime(job.start);
+        render(t,transitProgress(t));
+        job.frame=requestAnimationFrame(tick);
+      }
+    }
+    job.frame=requestAnimationFrame(tick);
+    job.fallback=setTimeout(leave,100);
+    job.watchdog=setTimeout(cancelDeparture,60000);
+  }
+  window.whjNavigate=navigate;
+  addEventListener('pagehide',clearDeparture);
+  window.navigation?.addEventListener('navigateerror',cancelDeparture);
+  addEventListener('keydown',e=>{
+    if(!pending)return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if(e.key==='Escape'){window.stop();cancelDeparture()}
   },true);
+  document.addEventListener('click',e=>{
+    if(e.defaultPrevented||e.button||e.metaKey||e.altKey||e.shiftKey||e.ctrlKey)return;
+    const a=localLink(e);
+    if(!a||a.classList.contains('image-atlas-link'))return;
+    e.preventDefault();
+    navigate(a.href);
+  });
   const turnPanels = [...siteLoader.querySelectorAll('.loader-turn-pattern,.loader-turn-sheet')];
   const motionOff = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
@@ -60,7 +133,7 @@
   const isReturn = entry === 'atlas' || entry === 'cinema' || entry === 'logos' || isLogos;
   let openingSeen = false;
   try { openingSeen = !!sessionStorage.getItem(openingKey); } catch {}
-  const isOpening = !isAtlas && !isCinema && !isReturn && !openingSeen;
+  const isOpening = !resume && document.body.classList.contains("overview-page") && !isAtlas && !isCinema && !isReturn && !openingSeen;
   siteLoader.dataset.flow = isOpening ? 'opening' : 'route';
   const blockedContent = [...document.querySelectorAll('body > main, body > header, body > footer, body > a, body > button')].filter(element => !element.inert);
   blockedContent.forEach(element => { element.inert = true; });
@@ -547,7 +620,7 @@ function render(t,value,exit=false){
 
   function finish() {
     removeEventListener('resize',layout);
-    siteLoader.remove();
+    standby();
     blockedContent.forEach(element => { element.inert = false; });
     document.body.classList.remove('is-loading');
     document.body.setAttribute('aria-busy', 'false');
@@ -565,12 +638,13 @@ function render(t,value,exit=false){
     siteLoader.dataset.mode='loading';
     layout();
     addEventListener('resize',layout);
-    render(0,0);
+    let elapsed=resume?transitTime(resume):0,progress=resume?transitProgress(elapsed):0;
+    render(elapsed,progress);
     if(motionOff){await allReady;finish();return}
 
     // Only the first home visit has a minimum running time. The resource
     // counter never resets between loops and only reaches 100% when ready.
-    let elapsed=0,progress=0,last=await nextFrame(),stopAt=null;
+    let last=await nextFrame(),stopAt=null;
     while(true){
       const now=await nextFrame();
       const dt=min(.08,max(0,(now-last)/1000));
@@ -581,7 +655,7 @@ function render(t,value,exit=false){
       elapsed=stopAt===null?elapsed+dt:min(stopAt,elapsed+dt);
       const ready=resourcesReady?1:min(.96,.035+loadedWeight/100);
       const limit=isOpening?sat(elapsed/(cycle-.12)):1;
-      progress=min(ready,limit,progress+dt*(isOpening?1.6:6));
+      progress=max(progress,min(ready,limit,progress+dt*(isOpening?1.6:6)));
       const ended=stopAt!==null && elapsed>=stopAt;
       const roundNumber=String(max(1,Math.ceil(elapsed/cycle)));
       if(siteLoader.dataset.cycle!==roundNumber)siteLoader.dataset.cycle=roundNumber;
