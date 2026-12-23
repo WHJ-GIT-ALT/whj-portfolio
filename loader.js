@@ -27,9 +27,12 @@ window.whjStart = function(){
     return a
   };
   function warm(e){
+    const a=localLink(e);
+    if(a)prefetch(a.href);
+  }
+  function prefetch(href){
     if(navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||''))return;
-    const a=localLink(e);if(!a)return;
-    const url=new URL(a.href);url.hash='';
+    const url=new URL(href);url.hash='';
     const files=[url.href];
     if(url.pathname.endsWith('/cinema.html'))files.push('assets/cinema-center-seat-v2.png','cinema.css?v=hd-1','cinema.js?v=instant-1','web-stream.js?v=hd-1');
     for(const file of files){
@@ -66,6 +69,8 @@ window.whjStart = function(){
   }
   function clearDeparture(){
     if(!pending)return;
+    pending.cover?.remove();
+    cancelAnimationFrame(pending.paint);
     cancelAnimationFrame(pending.frame);
     clearTimeout(pending.fallback);
     clearTimeout(pending.watchdog);
@@ -79,41 +84,61 @@ window.whjStart = function(){
     try{sessionStorage.removeItem(transitKey)}catch{}
     dispatchEvent(new Event('whj:cancel'));
   }
-  function navigate(href,replace=false){
+  async function navigate(href,replace=false){
     if(pending)return;
     const url=new URL(href,location.href);
     const move=()=>replace?location.replace(url.href):location.assign(url.href);
     if(document.hidden || siteLoader.dataset.mode!=='standby'){move();return}
-    const job=pending={start:Date.now(),route:routeKey(url),elapsed:0};
-    layout();
-    siteLoader.dataset.mode='departing';
-    // The shortcut sheet is a modal dialog in the browser's top layer.
-    (document.querySelector('dialog[open]')||document.body).append(siteLoader);
-    addEventListener('resize',layout);
+
+    const job=pending={route:routeKey(url),elapsed:0};
+    const host=document.querySelector('dialog[open]')||document.body;
+    const intoWork=/\/(?:images|cinema|logos)(?:\.html)?\/?$/.test(url.pathname);
+    function showLoader(){
+      if(job!==pending||job.start)return;
+      job.start=Date.now();
+      layout();
+      siteLoader.dataset.mode='departing';
+      // Insert below the opaque sheet. Its reveal uncovers the moving icon.
+      host.insertBefore(siteLoader,job.cover||null);
+      addEventListener('resize',layout);
+      if(!motionOff)job.frame=requestAnimationFrame(tick);
+    }
+    function tick(){
+      if(job!==pending)return;
+      job.elapsed=transitTime(job.start);
+      render(job.elapsed,transitProgress(job.elapsed));
+      job.frame=requestAnimationFrame(tick);
+    }
     function leave(){
       if(job!==pending||job.sent)return;
       job.sent=true;
       try{sessionStorage.setItem(transitKey,JSON.stringify({route:job.route,start:job.start}))}catch{}
       try{move()}catch(error){cancelDeparture();throw error}
     }
-    function tick(){
-      if(job!==pending)return;
-      if(!job.sent)setTimeout(leave,0);
-      if(!motionOff){
-        const t=transitTime(job.start);
-        job.elapsed=t;
-        render(t,transitProgress(t));
-        job.frame=requestAnimationFrame(tick);
+
+    if(intoWork&&!motionOff){
+      // Fetch in parallel, but don't let a fast document interrupt the first fold.
+      prefetch(url.href);
+      job.cover=entryFold.cloneNode(true);
+      host.append(job.cover);
+      try{
+        await playTurn(job.cover,showLoader);
+      }finally{
+        job.cover.remove();
       }
+      if(job!==pending)return;
+      leave();
+    }else{
+      showLoader();
+      job.paint=requestAnimationFrame(()=>setTimeout(leave,0));
+      job.fallback=setTimeout(leave,100);
     }
-    job.frame=requestAnimationFrame(tick);
-    job.fallback=setTimeout(leave,100);
     job.watchdog=setTimeout(cancelDeparture,60000);
   }
   window.whjNavigate=navigate;
   // Carry the last drawn pose, excluding time the browser spends swapping documents.
   addEventListener('pagehide',()=>{
-    if(!pending)return;
+    if(!pending?.sent)return;
     const {route,start,elapsed}=pending;
     try{sessionStorage.setItem(transitKey,JSON.stringify({route,start,elapsed}))}catch{}
   });
@@ -122,7 +147,7 @@ window.whjStart = function(){
     if(!pending)return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    if(e.key==='Escape'){window.stop();cancelDeparture()}
+    if(e.key==='Escape'){if(pending.sent)window.stop();cancelDeparture()}
   },true);
   document.addEventListener('click',e=>{
     if(e.defaultPrevented||e.button||e.metaKey||e.altKey||e.shiftKey||e.ctrlKey)return;
@@ -664,8 +689,11 @@ function render(t,value,exit=false){
   fold.dataset.flow='route';
   fold.setAttribute('aria-hidden','true');
   fold.append(siteLoader.querySelector('.loader-turn').cloneNode(true));
+  const entryFold=fold.cloneNode(true);
+  entryFold.classList.add('entry-fold');
   let nextScreen=null;
   async function turnScreen(change){
+    if(pending)return;
     if(motionOff||document.hidden){change();return}
     nextScreen=change;
     if(fold.isConnected)return;

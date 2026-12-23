@@ -46,3 +46,6 @@ html:has(body.is-loading){scrollbar-color:transparent #101013;background-color:#
 .site-loader.screen-fold:not(.is-revealing) .loader-turn-sheet{box-shadow:none}
 .site-loader[data-flow="route"].is-turning>svg{opacity:1;transition:none}
 .site-loader[data-flow="route"].is-revealing>svg{visibility:hidden}
+
+/* Entry sheet intercepts a second tap until the loader has taken over. */
+.site-loader.screen-fold.entry-fold{z-index:2147483641;pointer-events:auto;touch-action:none;cursor:wait!important}
