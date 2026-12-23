@@ -278,12 +278,14 @@ function boardFilm(t){
   for(let j=0;j<3;j++){
     const k=ease(t,.02+j*.065,.78+j*.08);
     const border=ease(t,.32+j*.08,.89+j*.045);
+    // Let the caps become the dark film windows before they expand.
+    const keyFill=tint(chalk,bg,ease(k,.015,.69));
     const cols=j===0?[0,1]:j===1?[2,3,4]:[5,6];
     if(k<1){
       for(const m of cols)for(let row=1;row<=2;row++){
         const [x,y]=keyLoc[7*row+m];
         const X=frameX[j],Y=120;
-        rect(mix(x,X,k),mix(y,Y,k),mix(19,63,k),mix(19,94,k),2.25*(1-k),tint(chalk,edgeColors[j],border))
+        rect(mix(x,X,k),mix(y,Y,k),mix(19,63,k),mix(19,94,k),2.25*(1-k),keyFill)
       }
     }
     aperture(j,frameX[j],120,63*min(1,border*2),94*min(1,border*2),border)
