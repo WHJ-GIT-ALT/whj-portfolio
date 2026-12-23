@@ -184,20 +184,25 @@
 
   let inView = false;
   const dock = document.querySelector('#quickDock');
-  const animate = () => {
+  const touch=matchMedia('(hover:none) and (pointer:coarse)').matches;
+  let pulseTime=-Infinity;
+  const animate = now => {
     pulseFrame = 0;
     if (!inView || motion.matches || document.hidden || dock.open) return;
+    if(touch&&now-pulseTime<32){schedulePulse();return}
+    pulseTime=now;
     if (geometry) {
       const {width,matrix,fold,pulses,roomBack} = geometry;
       const [backLeft,backRight,backTop,backBottom] = roomBack;
       const endY = 1500;
       const travel = endY-backBottom;
-      const clock = pulses[0]?.getAnimations()[0]?.effect.getComputedTiming().progress ?? 0;
+      const clock = touch ? now/14400%1 : pulses[0]?.getAnimations()[0]?.effect.getComputedTiming().progress ?? 0;
       const count = pulses.length;
       if (visibleParts.has(hero)) {
         pulses.forEach((pulse,i) => {
           const progress = (clock + count - i/count) % 1;
-          const y = backBottom + travel*progress;
+          if(touch)pulse.style.opacity=String(progress<.12?progress*.38/.12:progress<.55 ? .38-(progress-.12)*.2/.43:(1-progress)*.18/.45);
+        const y = backBottom + travel*progress;
           const depth = (y-backBottom)/(900-backBottom);
           const left = backLeft*(1-depth);
           const right = backRight+(1600-backRight)*depth;
@@ -227,6 +232,7 @@
     pulseFrame = requestAnimationFrame(animate);
   };
   const schedulePulse = () => {
+    if (touch&&document.body.classList.contains('is-loading'))return;
     if (!pulseFrame && inView && !motion.matches && !document.hidden) pulseFrame = requestAnimationFrame(animate);
   };
   const pulseObserver = new IntersectionObserver(entries => {
@@ -235,6 +241,7 @@
     inView = visibleParts.size > 0;
     schedulePulse();
   });
+  window.addEventListener('site:ready',schedulePulse);
   pulseObserver.observe(hero);
   panels.forEach(panel => pulseObserver.observe(panel.element));
   document.addEventListener('visibilitychange',schedulePulse);

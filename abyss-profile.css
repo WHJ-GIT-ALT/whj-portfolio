@@ -73,3 +73,5 @@
   .overview-page .header-actions {gap:3px}
 
 }
+
+@media (hover:none) and (pointer:coarse){#profile{min-height:100vh;min-height:100lvh}}

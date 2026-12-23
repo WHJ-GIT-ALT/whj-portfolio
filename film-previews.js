@@ -3,6 +3,7 @@
   const cards = [...document.querySelectorAll('#videos [data-preview]')];
   const visible = new Set();
   const touch = matchMedia('(hover:none) and (pointer:coarse)');
+  let current=null,pickTimer;
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const modalOpen = () => !!document.querySelector('dialog[open]');
   const section = document.getElementById('videos');
@@ -61,7 +62,7 @@
   },{once:true});
 
   function canPlay(card) {
-    return visible.has(card) && !document.hidden && !modalOpen();
+    return (!touch.matches||reduced.matches||current===card) && visible.has(card) && !document.hidden && !modalOpen();
   }
 
   async function sync(card) {
@@ -75,6 +76,7 @@
       video.pause();
       return;
     }
+    if(video.preload==='none'){video.preload='auto';video.load();return}
     if (video.readyState < 2 || frame.dataset.previewState === 'tuning' || !video.paused) return;
     try {
       await video.play();
@@ -99,7 +101,7 @@
     const status = frame.querySelector('.film-status');
     const video = document.createElement('video');
     video.className = 'film-sample';
-    video.preload = 'auto';
+    video.preload = touch.matches&&restoring&&!canPlay(card)?'none':'auto';
     video.defaultMuted = true;
     video.muted = true;
     video.loop = true;
@@ -124,12 +126,29 @@
       if (!restoring) frame.dataset.previewState = 'ready';
       sync(card);
     },{once:true});
-    video.src = card.dataset.preview;
+    video.src=touch.matches?card.dataset.preview.replace('video-library/','video-library/mobile/').replace('-720.mp4','-360.mp4'):card.dataset.preview;
   }
 
+  // A swipe across the film list should not start seven decoders.
+  function choosePreview(){
+    clearTimeout(pickTimer);
+    if(!touch.matches||reduced.matches||!visible.size)return;
+    pickTimer=setTimeout(()=>{
+      let closest=null,best=Infinity;
+      for(const card of visible){
+        const r=card.getBoundingClientRect();
+        const distance=Math.abs((r.top+r.bottom-innerHeight)*.5);
+        if(distance<best){best=distance;closest=card}
+      }
+      current=closest;
+      syncAll();
+    },135);
+  }
+  window.addEventListener('scroll',choosePreview,{passive:true});
   let observer;
   function observeCards() {
     observer?.disconnect();
+    visible.clear();current=null;syncAll();
     // On touch screens only the central band should start a preview.
     const inset = touch.matches && !reduced.matches ? Math.round(innerHeight*.36) : 0;
     observer = new IntersectionObserver(entries => {
@@ -138,6 +157,7 @@
         else visible.delete(card);
         sync(card);
       }
+      choosePreview();
     },{rootMargin:`-${inset}px 0px`});
     cards.forEach(card => observer.observe(card));
   }
@@ -146,7 +166,7 @@
     cards.forEach(sync);
   }
   document.addEventListener('visibilitychange',syncAll);
-  window.addEventListener('site:ready',syncAll);
+  window.addEventListener('site:ready',()=>{syncAll();choosePreview()});
   window.addEventListener('pageshow',syncAll);
   const modalObserver = new MutationObserver(syncAll);
   document.querySelectorAll('dialog').forEach(dialog=>modalObserver.observe(dialog,{attributes:true,attributeFilter:['open']}));
@@ -159,6 +179,8 @@
     });
   }
   observeCards();
+  let resizeTimer;
+  window.addEventListener('resize',()=>{if(touch.matches){clearTimeout(resizeTimer);resizeTimer=setTimeout(observeCards,240)}},{passive:true});
   touch.addEventListener('change',observeCards);
   reduced.addEventListener('change',observeCards);
   window.addEventListener('resize',observeCards);

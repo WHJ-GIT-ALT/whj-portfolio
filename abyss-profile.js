@@ -5,6 +5,7 @@ const section=document.querySelector('#profile');
 const scene=section.querySelector('.gaze-scene');
 const canvas=scene.querySelector('canvas');
 const pen=canvas.getContext('2d');
+const touch=matchMedia('(hover:none) and (pointer:coarse)').matches;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)');
 const rng=random(87334);
 const {min,max,sin,cos,exp}=Math;
@@ -144,8 +145,8 @@ function eye(c,r,open,wide,tight){
 
 function layout(){
   const rect=scene.getBoundingClientRect();
-  if(width!==rect.width||height!==rect.height||ratio!==min(devicePixelRatio,2)){
-    width=rect.width;height=rect.height;ratio=min(devicePixelRatio,2);
+  if(width!==rect.width||height!==rect.height||ratio!==min(devicePixelRatio,touch?1.35:2)){
+    width=rect.width;height=rect.height;ratio=min(devicePixelRatio,touch?1.35:2);
     canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
     pen.setTransform(ratio,0,0,ratio,0,0);
     radius=min(width*.476,height*.34,456);
@@ -160,9 +161,11 @@ function layout(){
 function render(now){
   frame=0;
   if(!visible||document.hidden||ascent||dock.open)return;
+  if(touch&&!reaction&&!reduce.matches&&now-last<32){schedule();return}
   if(dirty)layout();
   if(!width||!height)return;
   if(!iris){prepareEye();return}
+  if(touch&&emergence===0&&!reaction){pen.clearRect(0,0,width,height);return}
   const dt=min(.05,(now-last)/1000);last=now;
   if(!reduce.matches)clock+=dt;
   const tx=pointer?(pointer.x-lookX)/(width*.32):0;

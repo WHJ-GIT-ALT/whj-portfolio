@@ -7,8 +7,16 @@ const artwork={
   future:['future-09',265,299,435,464,'#6de7f7','#145976']
 };
 const cache=new Map();
+async function loadMark(work){
+  if(matchMedia('(hover:none) and (pointer:coarse)').matches){
+    const image=new Image();
+    image.src='assets/identity/mobile/mark-'+work+'.png';
+    try{await image.decode();return image}catch{}
+  }
+  return relief(artwork[work]);
+}
 export function brandMark(work){
-  if(!cache.has(work))cache.set(work,relief(artwork[work]));
+  if(!cache.has(work))cache.set(work,loadMark(work));
   return cache.get(work);
 }
 

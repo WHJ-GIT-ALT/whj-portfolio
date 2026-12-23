@@ -50,7 +50,7 @@ export function jelly(c,j,t,r,heading) {
   const [ink,pearl,indigo]=palettes[j.tone];
   const beat=2.03*t+j.phase;
   const pulse=sin(beat-.36*cos(beat));
-  const detail=r>10;
+  const detail=r>(j.mobile?19:10);
   c.scale(r,r);
   c.rotate(heading);
   c.lineCap='round';
@@ -59,7 +59,7 @@ export function jelly(c,j,t,r,heading) {
   const radius=.925-.12*pulse;
   const rise=.85+.09*pulse+.09*sin(j.phase);
   // Fine marginal tentacles trail the contraction with a travelling bend.
-  const threads=detail?19:9;
+  const threads=j.mobile?(detail?11:6):(detail?19:9);
   const wash=c.createLinearGradient(0,0,0,3.6);
   wash.addColorStop(0,tint(pearl,.55));
   wash.addColorStop(.36,tint(ink,.46));
@@ -70,8 +70,9 @@ export function jelly(c,j,t,r,heading) {
     const a=beat*.68+1.67*k;
     const len=(1.95+.77*sin(k*4.1+j.phase)+.78*(1-abs(u)))*(1-.05*sin(beat-.8));
     c.beginPath();
-    for(let n=0;n<=14;n++){
-      const v=n/14,y=v*len;
+    const samples=j.mobile?8:14;
+    for(let n=0;n<=samples;n++){
+      const v=n/samples,y=v*len;
       const x=u*(radius*(1-v)+.58*v)+v*(.16*sin(a-3.9*y)+.35*sin(beat*.54-1.65*y+j.phase));
       if(n)c.lineTo(x,y);else c.moveTo(x,y);
     }
@@ -83,7 +84,7 @@ export function jelly(c,j,t,r,heading) {
     const len=1.57+.46*sin(phase)+.15*sin(beat-.6);
     c.beginPath();
     for(const side of [-1,1]){
-      const steps=detail?35:16;
+      const steps=j.mobile?(detail?19:10):(detail?35:16);
       for(let n=0;n<=steps;n++){
         const u=side<0?n/steps:1-n/steps,y=len*u;
         const center=(k-1.5)*(.18+.07*u)+.14*u*sin(beat-4*y+phase)+.08*sin(beat*.6-3*y);

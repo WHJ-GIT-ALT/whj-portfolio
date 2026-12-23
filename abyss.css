@@ -509,3 +509,11 @@
 @media(prefers-reduced-motion:reduce) {
   .drop-pulses { display:none; }
 }
+
+@media (hover:none) and (pointer:coarse){
+  .river-row,.abyss-section.is-accelerating .river-row,.abyss-section.is-maximum .river-card img{filter:none!important}
+  .abyss-section.is-accelerating .river-row:after{display:none}
+  .river-card{box-shadow:0 0 0 1px #08140e!important}
+  .river-card:after{box-shadow:none}
+  .gallery-current{mix-blend-mode:normal}
+}

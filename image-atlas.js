@@ -7,6 +7,7 @@ const wall = viewport.querySelector('.atlas-wall');
 const viewer = document.querySelector('.image-viewer');
 
 
+const touch=matchMedia('(hover:none) and (pointer:coarse)').matches;
 const motion = matchMedia('(prefers-reduced-motion:reduce)');
 const eye = viewport.querySelector('.atlas-eye');
 const lid = eye.querySelector('.eye-lid');
@@ -60,7 +61,7 @@ function draw(firstPaint = false) {
   const alive = new Set();
   const initial = [];
   const speed = glide?.speed ?? Math.hypot(velocity.x,velocity.y);
-  const margin = firstPaint ? 28 : Math.min(420,Math.max(130,speed*.12));
+  const margin = firstPaint ? 28 : Math.min(touch?260:420,Math.max(130,speed*.12));
   coverage={...camera,slack:firstPaint?1:Math.min(90,margin*.4)};
   for (const {key,index,x,y} of atlasTiles(layout,camera,margin)) {
     alive.add(key);
@@ -154,6 +155,7 @@ function updateEye(event) {
   eye.style.transform = `translate3d(${event.clientX}px,${event.clientY}px,0)`;
 }
 function look(dx,dy,speed) {
+  if(touch)return;
   const distance = Math.hypot(dx,dy);
   const amount = Math.min(6,2+speed/410);
   eye.style.setProperty('--look-x',`${dx/Math.max(1,distance)*amount}px`);
@@ -162,6 +164,7 @@ function look(dx,dy,speed) {
 function setEdgeBlur(speed) {
   const moving = speed > 55;
   viewport.classList.toggle('has-edge-motion',moving);
+  if(touch)return;
   const value = `${moving ? Math.min(3.4,speed/470).toFixed(1) : 0}px`;
   if (edgeMotion.style.getPropertyValue('--edge-blur') !== value) edgeMotion.style.setProperty('--edge-blur',value);
 }

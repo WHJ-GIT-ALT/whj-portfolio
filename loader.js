@@ -34,7 +34,7 @@ window.whjStart = function(){
     if(navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||''))return;
     const url=new URL(href);url.hash='';
     const files=[url.href];
-    if(url.pathname.endsWith('/cinema.html'))files.push('assets/cinema-center-seat-v2.png','cinema.css?v=hd-1','cinema.js?v=instant-1','web-stream.js?v=hd-1');
+    if(url.pathname.endsWith('/cinema.html'))files.push(matchMedia('(pointer:coarse)').matches?'assets/cinema-mobile.webp':'assets/cinema-center-seat-v2.png','cinema.css?v=hd-1','cinema.js?v=instant-1','web-stream.js?v=hd-1');
     for(const file of files){
       if(warmed.has(file))continue;
       warmed.add(file);
@@ -105,6 +105,7 @@ window.whjStart = function(){
     }
     function tick(){
       if(job!==pending)return;
+      if(mobile&&transitTime(job.start)-job.elapsed<.032){job.frame=requestAnimationFrame(tick);return}
       job.elapsed=transitTime(job.start);
       render(job.elapsed,transitProgress(job.elapsed));
       job.frame=requestAnimationFrame(tick);
@@ -156,6 +157,7 @@ window.whjStart = function(){
     e.preventDefault();
     navigate(a.href);
   });
+  const mobile=matchMedia('(hover:none) and (pointer:coarse)').matches;
   const motionOff = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
   const isAtlas = document.body.classList.contains('atlas-page');
@@ -244,7 +246,7 @@ window.whjStart = function(){
       });
       await trackImages(visible);
     } else {
-      await trackImages([...document.querySelectorAll('[data-egg-cursor] img')]);
+      await trackImages([...document.querySelectorAll('[data-egg-cursor] img[src]')]);
     }
   }
 
@@ -747,6 +749,7 @@ function render(t,value,exit=false){
     let last=await nextFrame(),stopAt=null;
     while(true){
       const now=await nextFrame();
+      if(mobile&&(!resourcesReady||isOpening)&&now-last<32)continue;
       const dt=min(.08,max(0,(now-last)/1000));
       last=now;
       if(resourcesReady && stopAt===null){
@@ -768,6 +771,7 @@ function render(t,value,exit=false){
       let e=0;
       while(e<finale){
         const now=await nextFrame();
+        if(mobile&&now-last<32)continue;
         e+=min(.08,max(0,(now-last)/1000));
         last=now;
         render(e,1,true)

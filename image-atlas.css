@@ -187,3 +187,5 @@ body {
   .has-edge-motion .atlas-edge-motion { backdrop-filter:none; }
   .viewer-paint { display:none; }
 }
+
+@media(hover:none) and (pointer:coarse){.has-edge-motion .atlas-edge-motion{backdrop-filter:none;-webkit-backdrop-filter:none}.atlas-tile img{transition:none}}

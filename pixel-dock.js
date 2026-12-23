@@ -1,4 +1,4 @@
-import {pixelMark} from './identity-marks.js';
+import {pixelMark} from './identity-marks.js?v=mobile-10';
 
 const dock=document.querySelector('#quickDock');
 const sheet=dock.querySelector('.zip-sheet');

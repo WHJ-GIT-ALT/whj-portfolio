@@ -138,3 +138,15 @@ html:has(.overview-page dialog[open]) { overflow:hidden;scrollbar-gutter:stable;
   }
   .footer-links { gap:16px; }
 }
+
+@media (hover:none) and (pointer:coarse){
+  .overview-page .topbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:#071710f5}
+  .space-haze:before{animation:none;filter:none}
+  .space-pulse{animation:none}
+  .space-bars,.water-bubble{filter:none!important}
+  .touch-note{position:absolute;z-index:2;left:0;right:0;top:72svh;margin:0;text-align:center;color:#c9e3d4;letter-spacing:.13em;font-size:12px;pointer-events:none;animation:touch-note 5.2s ease both}
+  .touch-note::before{content:"";display:inline-block;vertical-align:.16em;background:#ffab6d;width:5px;height:5px;border-radius:50%;margin-right:9px}
+}
+@keyframes touch-note{0%,100%{opacity:0}12%,82%{opacity:1}}
+
+@media(hover:none) and (pointer:coarse) and (max-height:540px){.touch-note{top:86px}}

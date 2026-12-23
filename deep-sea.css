@@ -78,3 +78,6 @@ html:has(.overview-page) {overscroll-behavior-y:none}
   #main>.deep-sea {height:calc(245svh + var(--shared-water))}
   .overview-page .topbar {transition:none!important}
 }
+
+/* Avoid reallocating the scene on each frame of the mobile URL bar animation. */
+@media (hover:none) and (pointer:coarse){#seabed,.dive-camera{height:100vh;height:100lvh}}

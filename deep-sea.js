@@ -1,5 +1,5 @@
-import {cos,sin,PI,abs,max,min,exp,tau,sat,smooth,random,pool,jelly,jellyPose,makeBed,sheet} from './ocean-render.js?v=pelagic-1';
-import {brandMark} from './identity-marks.js';
+import {cos,sin,PI,abs,max,min,exp,tau,sat,smooth,random,pool,jelly,jellyPose,makeBed,sheet} from './ocean-render.js?v=mobile-10';
+import {brandMark} from './identity-marks.js?v=mobile-10';
 import {makeDrift,markShape,shadeFoot,foreground,beginSlide,slide,settle} from './sand-drift.js?v=4';
 import {inspirationGarden} from './inspiration-garden.js?v=2';
 
@@ -8,6 +8,7 @@ const films=document.querySelector('#videos');
 const camera=stage.querySelector('.dive-camera');
 const canvas=stage.querySelector('.ocean');
 const c=canvas.getContext('2d',{alpha:false});
+const touch=matchMedia('(hover:none) and (pointer:coarse)').matches;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)');
 const rng=random(514);
 const clamp=(v,a,b)=>max(a,min(b,v));
@@ -48,8 +49,9 @@ function landing(m,wanted,level){
 }
 // Place swimmers throughout the world at startup. Neither scrolling nor
 // resizing creates new animals or resets an individual swimming phase.
-const floating=Array.from({length:64},(_,id)=>({
-  x:mod(id*.61803+.27,1),y:(id*19%64+.15+rng()*.7)/64,phase:rng()*tau,
+const groupSize=touch?42:64;
+const floating=Array.from({length:groupSize},(_,id)=>({
+  mobile:touch,x:mod(id*.61803+.27,1),y:(id*19%groupSize+.15+rng()*.7)/groupSize,phase:rng()*tau,
   speed:.0054+.0019*rng(),size:id%4===0?.033+.014*rng():.008+.017*rng(),
   tone:[0,1,2,0,1,3,2][id%7],lean:(rng()-.5)*.72
 }));
@@ -69,16 +71,18 @@ function resize(){
   const oldWidth=w,oldHeight=h;
   w=camera.clientWidth;h=camera.clientHeight;
   if(!w||!h)return;
-  scale=min(devicePixelRatio||1,1.65,Math.sqrt(3100000/(w*h)));
+  scale=min(devicePixelRatio||1,touch?1.15:1.65,Math.sqrt(3100000/(w*h)));
   canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
   c.setTransform(scale,0,0,scale,0,0);
   bedH=h*.55;
-  const s=sheet(192,192),pixels=s.createImageData(192,192);
-  for(let i=0;i<pixels.data.length;i+=4){
-    const g=rng()*255;
-    pixels.data.set([g,g,g,6],i);
+  if(!texture){
+    const s=sheet(192,192),pixels=s.createImageData(192,192);
+    for(let i=0;i<pixels.data.length;i+=4){
+      const g=rng()*255;
+      pixels.data.set([g,g,g,6],i);
+    }
+    s.putImageData(pixels,0,0);texture=c.createPattern(s.canvas,'repeat');
   }
-  s.putImageData(pixels,0,0);texture=c.createPattern(s.canvas,'repeat');
   for(const m of marks){
     m.size=min(w*.23,h*.198,226)*(m.i===1?1.1:1);
     if(oldWidth&&oldHeight){
@@ -171,7 +175,7 @@ function updateCamera(){
     document.body.classList.toggle('in-trench',dark);
   }
   const under=sat(-filmEdge/(runway-shared));
-  document.documentElement.style.setProperty('--sea-light',smooth(0,.71,under).toFixed(3));
+  if(!touch)document.documentElement.style.setProperty('--sea-light',smooth(0,.71,under).toFixed(3));
   if(visible||amount>0||bounds.top<h*2)prepareBed();
   for(const m of marks) {
     place(m);
@@ -198,7 +202,7 @@ function night(){
     const light=c.createLinearGradient(0,surface,0,surface+column*.59);
     light.addColorStop(0,'#80edff00');light.addColorStop(.27,'#57dfff11');light.addColorStop(1,'#0d9eff00');
     c.fillStyle=light;
-    for(let i=0;i<16;i++){
+    for(let i=0;i<(touch?8:16);i++){
       const x=(.21+.59*mod(i*.618,1)+.01*sin(time*.25+i))*w;
       const skew=w*(.47-x/w)*-.7-w*.17;
       const b=(.005+.05*pow2(sin(i*67)))*w;
@@ -212,7 +216,7 @@ function night(){
 }
 function pow2(x){return x*x;}
 function fauna(){
-  const count=min(1,w*h/1400000)*.62+.38;
+  const count=(min(1,w*h/1400000)*.62+.38)*(touch ? .65 : 1);
   c.save();c.globalCompositeOperation='lighter';
   for(let i=0;i<motes.length*count;i++){
     const p=motes[i];
@@ -437,12 +441,12 @@ function floor(dt){
 }
 function draw(now){
   frame=0;
-  if(!dirty && !selected && now-last<1000/60-.7 && !reduced() && visible && !suspended && !document.hidden){
+  if(!selected && (!dirty||touch) && now-last<1000/(touch?30:60)-.7 && !reduced() && visible && !suspended && !document.hidden){
     schedule();return;
   }
   if(dirty)updateCamera();
   if(!visible||suspended||document.hidden)return;
-  const dt=min(.041,(now-last)/1000)||.016;
+  const dt=min(touch ? .066 : .041,(now-last)/1000)||.016;
   last=now;
   if(!reduced()&&!leaving)time+=dt;
   night();
@@ -452,6 +456,7 @@ function draw(now){
     pool(c,w*.46,bedY+bedH*.12,w*.85,h*.21,'9,48,71',.36*amount);
   }
   fauna();floor(dt);
+  if(touch&&document.body.classList.contains('is-loading'))return;
   if(!reduced()||selected||marks.some(m=>m.up>.3||abs(m.dx)>.3||m.glow>.01))schedule();
 }
 function schedule(){
@@ -499,8 +504,8 @@ const imagesReady=Promise.all(marks.map(async m=>{
 resize();
 window.seabedReady=location.hash==='#seabed' ? Promise.all([imagesReady,prepareBed()]) : imagesReady;
 new IntersectionObserver(([entry])=>{
-  visible=entry.isIntersecting;layout();
-},{rootMargin:'60px 0px'}).observe(stage);
+  visible=entry.isIntersecting&&(!touch||entry.intersectionRect.height>0);layout();
+},{rootMargin:touch?'0px':'60px 0px',threshold:touch ? .001 : 0}).observe(stage);
 new ResizeObserver(layout).observe(camera);
 document.addEventListener('pointermove',move,{passive:true});
 camera.addEventListener('click',e=>{
@@ -532,7 +537,7 @@ window.addEventListener('blur',release);
 window.addEventListener('pointerout',e=>{if(!e.relatedTarget&&!press){pointer=null;release()}});
 window.addEventListener('scroll',()=>{
   if(selected||press)release();
-  if(visible||immersed)layout();
+  if(visible)layout();
 },{passive:true});
 window.addEventListener('resize',layout);
 films.addEventListener('cinema:restore',()=>requestAnimationFrame(()=>{

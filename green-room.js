@@ -99,7 +99,7 @@ if (space) {
   if (!motionOff && waterLayer) {
     let bubbleSeed = 2371;
     const random = () => ((bubbleSeed = (bubbleSeed * 1664525 + 1013904223) >>> 0) / 4294967296);
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < (compact.matches?7:16); i++) {
       const bubble = document.createElement('span');
       bubble.className = 'water-bubble';
       const duration = 10 + random() * 9;
@@ -225,4 +225,20 @@ if (space) {
       setTimeout(() => ripple.remove(), 1600);
     }
   }
+}
+
+if(matchMedia('(hover:none) and (pointer:coarse)').matches){
+  addEventListener('site:ready',()=>{
+    const hero=document.querySelector('.space-hero');
+    if(!hero||scrollY>80||location.hash&&location.hash!=='#top'||location.search.includes('entry=')||location.search.includes('quick='))return;
+    try{
+      if(sessionStorage.getItem('whj-touch-note'))return;
+      sessionStorage.setItem('whj-touch-note','1');
+    }catch{}
+    const note=document.createElement('p');
+    note.className='touch-note';
+    note.textContent='电脑端可体验完整交互';
+    hero.append(note);
+    setTimeout(()=>note.remove(),5400);
+  },{once:true});
 }

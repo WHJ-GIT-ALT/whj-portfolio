@@ -8,10 +8,10 @@
   <meta name="theme-color" content="#060b15">
   <title>影厅 · 王昊杰</title>
   <link rel="expect" href="#whj-frame" blocking="render">
-  <script src="loader.js?v=entry-9" blocking="render"></script>
+  <script src="loader.js?v=mobile-10" blocking="render"></script>
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="cinema.css?v=hd-1">
-  <link rel="stylesheet" href="loader.css?v=entry-9">
+  <link rel="stylesheet" href="loader.css?v=mobile-10">
   <link rel="stylesheet" href="return-control.css?v=2">
   <script src="web-stream.js?v=hd-1" defer></script>
   <script src="cinema.js?v=instant-1" defer></script>
@@ -22,7 +22,10 @@
   <span id="whj-frame" hidden></span>
   <main class="cinema-stage" aria-label="影厅">
     <div class="auditorium">
-      <img class="auditorium-photo" src="assets/cinema-center-seat-v2.png" alt="" width="1672" height="941" fetchpriority="high" draggable="false">
+      <picture>
+        <source media="(pointer:coarse)" srcset="assets/cinema-mobile.webp">
+        <img class="auditorium-photo" src="assets/cinema-center-seat-v2.png" alt="" width="1672" height="941" fetchpriority="high" draggable="false">
+      </picture>
       <canvas class="reflected-light" width="16" height="9" aria-hidden="true"></canvas>
       <section class="cinema-screen" aria-label="放映银幕" data-state="loading">
         <video playsinline preload="auto" aria-labelledby="filmTitle"></video>

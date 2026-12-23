@@ -19,8 +19,8 @@
     }).catch(() => {});
     for (const [rel,href] of [
       ['prefetch',link.href],
-      ['prefetch','image-atlas.css?v=flow-6'],
-      ['modulepreload','image-atlas.js?v=instant-1'],
+      ['prefetch','image-atlas.css?v=mobile-10'],
+      ['modulepreload','image-atlas.js?v=mobile-10'],
       ['modulepreload','atlas-picture-viewer.js?v=instant-1'],
     ]) {
       const resource = document.createElement('link');
@@ -31,8 +31,8 @@
       document.head.append(resource);
     }
   }
-  gallery.addEventListener('pointermove',prepare,{passive:true,once:true});
-  gallery.addEventListener('pointerdown',prepare,{passive:true,once:true});
+  if(matchMedia('(hover:none) and (pointer:coarse)').matches)gallery.addEventListener('gallery:intent',prepare,{once:true});
+  else for(const name of ['pointermove','pointerdown'])gallery.addEventListener(name,prepare,{passive:true,once:true});
   link.addEventListener('focus',prepare,{once:true});
 
   const go=()=>window.whjNavigate?window.whjNavigate(link.href):location.assign(link.href);
