@@ -7,15 +7,18 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
   <meta name="theme-color" content="#171717">
   <title>图片档案 · 王昊杰</title>
+  <link rel="expect" href="#whj-frame" blocking="render">
+  <script src="loader.js?v=fold-8" blocking="render"></script>
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="image-atlas.css?v=flow-6">
-  <link rel="stylesheet" href="loader.css?v=instant-1">
+  <link rel="stylesheet" href="loader.css?v=fold-8">
   <link rel="stylesheet" href="return-control.css?v=2">
-  <script src="loader.js?v=instant-1" defer></script>
   <script type="module" src="image-atlas.js?v=instant-1" data-atlas-script></script>
 </head>
 <body class="atlas-page is-loading" aria-busy="true">
   <div class="site-loader" id="siteLoader" role="status" aria-label="图片档案正在加载"></div>
+  <script>if(window.whjStart)whjStart();else{document.getElementById("siteLoader").remove();document.body.classList.remove("is-loading");document.addEventListener("DOMContentLoaded",()=>dispatchEvent(new Event("site:ready")))}</script>
+  <span id="whj-frame" hidden></span>
   <main>
     <div class="atlas-viewport" tabindex="0" aria-label="图片画布。长按时用指针所在的屏幕方向引导画面，松手后减速停下。点击看完整图，也可用方向键移动。">
       <div class="atlas-wall"></div>

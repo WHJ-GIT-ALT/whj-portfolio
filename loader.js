@@ -1,4 +1,4 @@
-(() => {
+window.whjStart = function(){
   'use strict';
   const siteLoader=document.getElementById('siteLoader');
   if(!siteLoader)return;
@@ -45,12 +45,15 @@
   const routeKey=url=>url.pathname.replace(/(?:index)?\.html$/,'')+url.search;
   const transitTime=start=>Math.max(0,(Date.now()-start)/1000);
   const transitProgress=t=>.025+.57*(1-Math.exp(-t/2));
-  let resume=0, pending=null;
+  let resume=0, lastFrame=0, pending=null;
   try {
     const prev=JSON.parse(sessionStorage.getItem(transitKey));
     sessionStorage.removeItem(transitKey);
     if(prev?.route===routeKey(location) && transitTime(prev.start)<120 &&
-       performance.getEntriesByType('navigation')[0]?.type==='navigate')resume=prev.start;
+       performance.getEntriesByType('navigation')[0]?.type==='navigate'){
+      resume=prev.start;
+      lastFrame=prev.elapsed??transitTime(resume);
+    }
   } catch {}
 
   function standby(){
@@ -81,7 +84,8 @@
     const url=new URL(href,location.href);
     const move=()=>replace?location.replace(url.href):location.assign(url.href);
     if(document.hidden || siteLoader.dataset.mode!=='standby'){move();return}
-    const job=pending={start:Date.now()};
+    const job=pending={start:Date.now(),route:routeKey(url),elapsed:0};
+    layout();
     siteLoader.dataset.mode='departing';
     // The shortcut sheet is a modal dialog in the browser's top layer.
     (document.querySelector('dialog[open]')||document.body).append(siteLoader);
@@ -89,7 +93,7 @@
     function leave(){
       if(job!==pending||job.sent)return;
       job.sent=true;
-      try{sessionStorage.setItem(transitKey,JSON.stringify({route:routeKey(url),start:job.start}))}catch{}
+      try{sessionStorage.setItem(transitKey,JSON.stringify({route:job.route,start:job.start}))}catch{}
       try{move()}catch(error){cancelDeparture();throw error}
     }
     function tick(){
@@ -97,6 +101,7 @@
       if(!job.sent)setTimeout(leave,0);
       if(!motionOff){
         const t=transitTime(job.start);
+        job.elapsed=t;
         render(t,transitProgress(t));
         job.frame=requestAnimationFrame(tick);
       }
@@ -106,7 +111,12 @@
     job.watchdog=setTimeout(cancelDeparture,60000);
   }
   window.whjNavigate=navigate;
-  addEventListener('pagehide',clearDeparture);
+  // Carry the last drawn pose, excluding time the browser spends swapping documents.
+  addEventListener('pagehide',()=>{
+    if(!pending)return;
+    const {route,start,elapsed}=pending;
+    try{sessionStorage.setItem(transitKey,JSON.stringify({route,start,elapsed}))}catch{}
+  });
   window.navigation?.addEventListener('navigateerror',cancelDeparture);
   addEventListener('keydown',e=>{
     if(!pending)return;
@@ -121,7 +131,6 @@
     e.preventDefault();
     navigate(a.href);
   });
-  const turnPanels = [...siteLoader.querySelectorAll('.loader-turn-pattern,.loader-turn-sheet')];
   const motionOff = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
   const isAtlas = document.body.classList.contains('atlas-page');
@@ -135,8 +144,13 @@
   try { openingSeen = !!sessionStorage.getItem(openingKey); } catch {}
   const isOpening = !resume && document.body.classList.contains("overview-page") && !isAtlas && !isCinema && !isReturn && !openingSeen;
   siteLoader.dataset.flow = isOpening ? 'opening' : 'route';
-  const blockedContent = [...document.querySelectorAll('body > main, body > header, body > footer, body > a, body > button')].filter(element => !element.inert);
-  blockedContent.forEach(element => { element.inert = true; });
+  const blockedContent=[];
+  document.addEventListener('DOMContentLoaded',()=>{
+    for(const el of document.querySelectorAll('body > :is(main,header,footer,a,button):not([inert])')){
+      blockedContent.push(el);
+      el.inert=true;
+    }
+  },{once:true});
   let loadedWeight = 0;
 
   let resourcesReady=false;
@@ -628,17 +642,75 @@ function render(t,value,exit=false){
   }
 
 
-  function waitForTurnPanels() {
-    const animations = turnPanels.flatMap(panel => panel.getAnimations());
-    return Promise.allSettled(animations.map(animation => animation.finished));
+  // The fold is independent of resource loading. Move the camera only while
+  // the opaque WHJ pattern covers both screens.
+  async function playTurn(layer,change){
+    const panels=[...layer.querySelectorAll('.loader-turn-pattern,.loader-turn-sheet')];
+    const settle=()=>Promise.allSettled(panels.flatMap(p=>p.getAnimations().map(a=>a.finished)));
+    layer.dataset.mode='transition';
+    layer.getBoundingClientRect();
+    layer.classList.add('is-turning');
+    await settle();
+    if(change){
+      change();
+      await nextFrame();
+    }
+    layer.classList.add('is-revealing');
+    await settle();
   }
 
-
+  const fold=document.createElement('div');
+  fold.className='site-loader screen-fold';
+  fold.dataset.flow='route';
+  fold.setAttribute('aria-hidden','true');
+  fold.append(siteLoader.querySelector('.loader-turn').cloneNode(true));
+  let nextScreen=null;
+  async function turnScreen(change){
+    if(motionOff||document.hidden){change();return}
+    nextScreen=change;
+    if(fold.isConnected)return;
+    (document.querySelector('dialog[open]')||document.body).append(fold);
+    try{
+      await playTurn(fold,()=>{
+        const commit=nextScreen;
+        nextScreen=null;
+        commit();
+      });
+    }finally{
+      fold.remove();
+      fold.classList.remove('is-turning','is-revealing');
+      if(nextScreen)turnScreen(nextScreen);
+    }
+  }
+  function showSection(target){
+    if(target.id==='images')target.dispatchEvent(new Event('gallery:prepare'));
+    turnScreen(()=>target.scrollIntoView({behavior:'instant',block:'start'}));
+  }
+  document.addEventListener('click',event=>{
+    if(event.defaultPrevented||event.button||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+    const a=event.target.closest('.topbar a[href^="#"],.space-next,.portfolio-page a[href^="#"]:not(.skip-link)');
+    if(!a||!a.hash||a.target||a.hasAttribute('download'))return;
+    const target=document.getElementById(a.hash.slice(1));
+    if(!target)return;
+    event.preventDefault();
+    if(location.hash!==a.hash)history.pushState({...history.state,whjSection:a.hash},'',a.hash);
+    showSection(target);
+  });
+  addEventListener('popstate',()=>{
+    if(siteLoader.dataset.mode!=='standby'||pending)return;
+    const section=document.getElementById(location.hash.slice(1)||'top');
+    if(section)showSection(section);
+  });
+  addEventListener('pageshow',event=>{
+    if(!event.persisted)return;
+    clearDeparture();
+    if(siteLoader.dataset.mode==='standby')turnScreen(()=>{});
+  });
   async function runLoader(){
     siteLoader.dataset.mode='loading';
     layout();
     addEventListener('resize',layout);
-    let elapsed=resume?transitTime(resume):0,progress=resume?transitProgress(elapsed):0;
+    let elapsed=lastFrame,progress=resume?transitProgress(elapsed):0;
     render(elapsed,progress);
     if(motionOff){await allReady;finish();return}
 
@@ -674,13 +746,7 @@ function render(t,value,exit=false){
       }
       try{sessionStorage.setItem(openingKey,'1')}catch{}
     }
-    siteLoader.dataset.mode = 'transition';
-    // Flush the initial positions so a cached route still gets both folds.
-    siteLoader.getBoundingClientRect();
-    siteLoader.classList.add('is-turning');
-    await waitForTurnPanels();
-    siteLoader.classList.add('is-revealing');
-    await waitForTurnPanels();
+    await playTurn(siteLoader);
     finish();
   }
 
@@ -689,4 +755,4 @@ function render(t,value,exit=false){
     console.error('Loading sequence failed:', error);
     finish();
   });
-})();
+};

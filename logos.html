@@ -7,9 +7,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#030911">
   <title>标志设计 · 王昊杰</title>
+  <link rel="expect" href="#whj-frame" blocking="render">
+  <script src="loader.js?v=fold-8" blocking="render"></script>
   <link rel="icon" href="favicon.svg">
-  <link rel="stylesheet" href="loader.css?v=instant-1">
-  <script src="loader.js?v=instant-1" defer></script>
+  <link rel="stylesheet" href="loader.css?v=fold-8">
   <style>
     html{color-scheme:dark;background:#030911;scrollbar-color:#426172 #030911}
     body{margin:0}
@@ -23,6 +24,8 @@
 </head>
 <body class="is-loading identity-page" aria-busy="true">
   <div class="site-loader" id="siteLoader" role="status" aria-label="作品加载中"></div>
+  <script>if(window.whjStart)whjStart();else{document.getElementById("siteLoader").remove();document.body.classList.remove("is-loading");document.addEventListener("DOMContentLoaded",()=>dispatchEvent(new Event("site:ready")))}</script>
+  <span id="whj-frame" hidden></span>
   <main class="manual"></main>
   <a class="surface" href="index.html?entry=logos#seabed" aria-label="返回海底">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" width="22" height="22"><path d="m11 5-7 7 7 7M4 12h16"/></svg>

@@ -7,10 +7,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#081811">
   <title>王昊杰 · AI视觉设计师</title>
+  <link rel="expect" href="#whj-frame" blocking="render">
+  <script src="loader.js?v=fold-8" blocking="render"></script>
   <link rel="icon" href="favicon.svg">
   <meta name="description" content="王昊杰的 AI 视觉创作现场。进入绿色纵深空间，探索图片、影像与标志设计。">
-  <link rel="stylesheet" href="loader.css?v=instant-1">
-  <script src="loader.js?v=instant-1" defer></script>
+  <link rel="stylesheet" href="loader.css?v=fold-8">
   <style>
     :root{color-scheme:dark;--bg:#0a0e11;--surface:#131b1d;--line:#34403e;--ink:#f1f1e9;--muted:#a7b5b0;--lime:#c8ed7c;--violet:#b3a5ff;--blue:#93cdec;font-family:Inter,"Microsoft YaHei",system-ui,sans-serif}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden}button,a{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:5px}img{display:block;max-width:100%}.wrap{width:min(1470px,calc(100% - 72px));margin:auto}.skip{position:absolute;top:-80px;left:20px;background:#fff;color:#000;padding:12px;z-index:99}.skip:focus{top:16px}
@@ -41,6 +42,8 @@
 </head>
 <body class="overview-page is-loading" aria-busy="true">
   <div class="site-loader" id="siteLoader" role="status" aria-live="polite" aria-label="王昊杰个人网站正在加载"></div>
+  <script>if(window.whjStart)whjStart();else{document.getElementById("siteLoader").remove();document.body.classList.remove("is-loading");document.addEventListener("DOMContentLoaded",()=>dispatchEvent(new Event("site:ready")))}</script>
+  <span id="whj-frame" hidden></span>
 
   <a class="skip" href="#main">跳到内容</a>
   <header class="topbar">
@@ -226,7 +229,7 @@
   </div>
   <template id="fish-swimmer-template"><div class="fish-swimmer" aria-hidden="true"><canvas class="fish-pointer" width="224" height="224"></canvas></div></template>
   <script src="film-previews.js?v=dive-2" defer></script>
-  <script src="home.js?v=instant-1"></script>
+  <script src="home.js?v=fold-8"></script>
 </body>
 </html>
 

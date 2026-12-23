@@ -9,16 +9,19 @@
   <title>作品集 · 王昊杰 / AI视觉设计师</title>
   <meta name="description" content="王昊杰的AI视觉设计、影像叙事、海报与场景资产作品集">
   <script>try { if (sessionStorage.getItem('portfolioEntrance') === '1') { document.documentElement.classList.add('enter-from-splash'); sessionStorage.removeItem('portfolioEntrance'); } } catch {}</script>
+  <link rel="expect" href="#whj-frame" blocking="render">
+  <script src="loader.js?v=fold-8" blocking="render"></script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=review-3">
-  <link rel="stylesheet" href="loader.css?v=instant-1">
-  <script src="loader.js?v=instant-1" defer></script>
+  <link rel="stylesheet" href="loader.css?v=fold-8">
   <script src="web-stream.js?v=hd-1" defer></script>
   <script src="gallery-data.js" defer></script>
   <script src="site.js?v=review-3" defer></script>
 </head>
 <body class="portfolio-page is-loading" aria-busy="true">
   <div class="site-loader" id="siteLoader" role="status" aria-label="作品加载中"></div>
+  <script>if(window.whjStart)whjStart();else{document.getElementById("siteLoader").remove();document.body.classList.remove("is-loading");document.addEventListener("DOMContentLoaded",()=>dispatchEvent(new Event("site:ready")))}</script>
+  <span id="whj-frame" hidden></span>
   <a class="skip-link" href="#main">跳到主要内容</a>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="返回入口页">WHJ<span>.</span><small>VISUAL ARCHIVE</small></a>

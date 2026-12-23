@@ -7,16 +7,19 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#060b15">
   <title>影厅 · 王昊杰</title>
+  <link rel="expect" href="#whj-frame" blocking="render">
+  <script src="loader.js?v=fold-8" blocking="render"></script>
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="cinema.css?v=hd-1">
-  <link rel="stylesheet" href="loader.css?v=instant-1">
+  <link rel="stylesheet" href="loader.css?v=fold-8">
   <link rel="stylesheet" href="return-control.css?v=2">
-  <script src="loader.js?v=instant-1" defer></script>
   <script src="web-stream.js?v=hd-1" defer></script>
   <script src="cinema.js?v=instant-1" defer></script>
 </head>
 <body class="cinema-page is-loading" aria-busy="true">
   <div class="site-loader" id="siteLoader" role="status" aria-label="影厅正在加载"></div>
+  <script>if(window.whjStart)whjStart();else{document.getElementById("siteLoader").remove();document.body.classList.remove("is-loading");document.addEventListener("DOMContentLoaded",()=>dispatchEvent(new Event("site:ready")))}</script>
+  <span id="whj-frame" hidden></span>
   <main class="cinema-stage" aria-label="影厅">
     <div class="auditorium">
       <img class="auditorium-photo" src="assets/cinema-center-seat-v2.png" alt="" width="1672" height="941" fetchpriority="high" draggable="false">

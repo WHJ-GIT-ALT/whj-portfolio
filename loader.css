@@ -2,12 +2,12 @@
 html:has(.overview-page){overflow-y:scroll;scrollbar-color:#456b55 #07130e}
 html:has(body.is-loading){scrollbar-color:transparent #101013;background-color:#101013}
 .intro-page.is-loading,.overview-page.is-loading{overflow:hidden}
-.site-loader{position:fixed;inset:0;width:100vw;z-index:500;overflow:hidden;background:#101013;isolation:isolate;cursor:default}
+.site-loader{position:fixed;inset:0;width:100vw;z-index:2147483640;overflow:hidden;background:#101013;isolation:isolate;cursor:default}
 .site-loader:not(.is-turning) .loader-turn-sheet{box-shadow:none}
 .site-loader #whj-load-logo{position:absolute;display:block;width:clamp(55px,5.4vw,84px);height:auto;left:max(6vw,env(safe-area-inset-left));top:max(5.6vh,calc(env(safe-area-inset-top) + 18px))}
 .site-loader #whj-load-stage{position:absolute;display:block;max-width:none;max-height:none;top:50%;left:50%;transform:translate(-50%,-50%);overflow:visible}
 @media(max-height:480px){.site-loader #whj-load-logo{left:24px;top:21px}}
-.site-loader[data-flow="route"] #whj-load-progress{transition:width .16s ease-out}
+.site-loader[data-flow="route"].is-turning #whj-load-progress{transition:width .16s ease-out}
 .site-loader.is-turning>svg{opacity:0;transition:opacity .28s ease}
 .loader-turn{position:absolute;inset:0;z-index:4;overflow:hidden;pointer-events:none}
 .loader-turn-pattern,.loader-turn-sheet{position:absolute;inset:0;will-change:transform}
@@ -39,3 +39,10 @@ html:has(body.is-loading){scrollbar-color:transparent #101013;background-color:#
 }
 .topbar nav a{display:inline-flex;align-items:center;min-height:42px}
 .site-loader[data-mode="departing"]{z-index:2147483640;cursor:wait!important;touch-action:none;pointer-events:auto}
+
+/* In-page navigation uses just the patterned turn, never a second dark loader. */
+.site-loader.screen-fold{background:transparent;pointer-events:none}
+.site-loader.screen-fold::before{content:none}
+.site-loader.screen-fold:not(.is-revealing) .loader-turn-sheet{box-shadow:none}
+.site-loader[data-flow="route"].is-turning>svg{opacity:1;transition:none}
+.site-loader[data-flow="route"].is-revealing>svg{visibility:hidden}
