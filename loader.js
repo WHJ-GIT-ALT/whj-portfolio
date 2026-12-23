@@ -18,6 +18,36 @@
 
     <div class="loader-turn" aria-hidden="true"><div class="loader-turn-pattern"></div><div class="loader-turn-sheet"></div></div>
   `;
+  // Warm only the intended route on hover, focus or touch. Keep native navigation.
+  const warmed=new Set();
+  const localLink=e=>{
+    const a=e.target.closest?.('a[href]');
+    if(!a||a.hasAttribute('download')||a.target||a.origin!==location.origin||!a.pathname.endsWith('.html'))return;
+    if(a.pathname===location.pathname&&a.search===location.search)return;
+    return a
+  };
+  function warm(e){
+    if(navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||''))return;
+    const a=localLink(e);if(!a)return;
+    const url=new URL(a.href);url.hash='';
+    const files=[url.href];
+    if(url.pathname.endsWith('/cinema.html'))files.push('assets/cinema-center-seat-v2.png','cinema.css?v=hd-1','cinema.js?v=hd-1','web-stream.js?v=hd-1');
+    for(const file of files){
+      if(warmed.has(file))continue;
+      warmed.add(file);
+      const link=document.createElement('link');
+      link.rel='prefetch';link.href=file;link.fetchPriority='low';document.head.append(link)
+    }
+  }
+  for(const type of ['pointerover','focusin','pointerdown'])document.addEventListener(type,warm,{passive:true});
+  function resetPending(){document.querySelectorAll('[data-whj-pending]').forEach(a=>a.removeAttribute('data-whj-pending'))}
+  addEventListener('pageshow',resetPending);
+  document.addEventListener('click',e=>{
+    if(e.button||e.metaKey||e.altKey||e.shiftKey||e.ctrlKey)return;
+    const a=localLink(e);if(!a||a.classList.contains('image-atlas-link'))return;
+    resetPending();a.setAttribute('data-whj-pending','');
+    setTimeout(()=>a.removeAttribute('data-whj-pending'),4000)
+  },true);
   const turnPanels = [...siteLoader.querySelectorAll('.loader-turn-pattern,.loader-turn-sheet')];
   const motionOff = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
@@ -45,8 +75,14 @@
 
   function trackImages(images) {
     const unique = [...new Map(images.map(image => [image.src,image])).values()];
-    return unique.length ? Promise.all(unique.map(image => track(waitForImage(image),72/unique.length)))
-      : track(undefined,72);
+    if(!unique.length)return track(undefined,72);
+    // Do not let the last off-centre thumbnail block access to a ready page.
+    let ready=0;
+    const threshold=isOpening?unique.length:Math.min(unique.length,4);
+    return new Promise(resolve=>{
+      for(const image of unique)track(waitForImage(image),72/unique.length).then(()=>{if(++ready===threshold)resolve()});
+      if(!isOpening)setTimeout(resolve,850)
+    });
   }
 
   function waitForImage(image) {
@@ -104,8 +140,8 @@
   pattern.src = 'assets/whj-transition-tile.svg';
   const allReady = Promise.all([
     isAtlas ? waitForAtlas() : waitForHome(),
-    track(document.fonts?.ready,8),
-    track(waitForImage(pattern),15),
+    track(isOpening?document.fonts?.ready:undefined,8),
+    track(isOpening?waitForImage(pattern):Promise.race([waitForImage(pattern),new Promise(r=>setTimeout(r,420))]),15),
   ]).then(() => { resourcesReady = true; });
 
 // All coordinates are in the same 240 × 240 design grid.

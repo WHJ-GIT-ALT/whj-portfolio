@@ -24,7 +24,8 @@
   let generation = 0;
 
   let entered = false;
-  let touchTimer;
+  let touchTimer,seekFrame=0,seekTarget=null;
+  const relative=delta=>films[(index+films.length+delta)%films.length][0];
   let lastTouch = -Infinity;
   let lastLight = 0;
 
@@ -35,7 +36,7 @@
 
   function updateProgress() {
     const duration = Number.isFinite(video.duration) ? video.duration : 0;
-    const current = video.currentTime;
+    const current = seekTarget ?? video.currentTime;
     seek.disabled = !duration;
     seek.max = duration || 1;
     seek.value = current;
@@ -77,17 +78,21 @@
   }
 
   function loadFilm(next) {
-    generation++;
+    const token=++generation;
+    cancelAnimationFrame(seekFrame);seekFrame=0;seekTarget=null;
+    video.pause();
 
     index = (next+films.length)%films.length;
     const [id,name] = films[index];
     title.textContent = name;
+    screen.style.setProperty('--still','url("assets/video-library/'+id+'.jpg")');
     retry.hidden = true;
     screen.dataset.state = 'loading';
     light?.clearRect(0,0,16,9);
-    window.loadMovie(video,id,()=>{screen.dataset.state='failed';retry.hidden=false;});
+    window.loadMovie(video,id,()=>{if(token===generation){screen.dataset.state='failed';retry.hidden=false}});
     updateProgress();
     if (entered) begin();
+    updateControls();
   }
 
   function handleError() {
@@ -98,9 +103,10 @@
   }
 
   function togglePlay() {
-    if (video.error) loadFilm(index);
+    if (video.error || screen.dataset.state==='failed') loadFilm(index);
     else if (video.paused) begin();
     else video.pause();
+    updateControls();
   }
 
   async function fullscreen() {
@@ -136,16 +142,25 @@
       else showControls(event);
     }
   });
+  for(const [selector,delta] of [['.previous',-1],['.next',1]]){
+    const button=screen.querySelector(selector);
+    const warm=()=>window.warmMovie?.(relative(delta));
+    for(const type of ['pointerenter','focus','pointerdown'])button.addEventListener(type,warm,{passive:true})
+  }
   screen.querySelector('.previous').addEventListener('click',() => loadFilm(index-1));
   screen.querySelector('.next').addEventListener('click',() => loadFilm(index+1));
   play.addEventListener('click',togglePlay);
   video.addEventListener('click',event => {
     if (event.pointerType !== 'touch' && performance.now()-lastTouch > 600) togglePlay();
   });
-  sound.addEventListener('click',() => { video.muted = !video.muted; });
+  sound.addEventListener('click',() => { video.muted = !video.muted;updateControls(); });
   seek.addEventListener('input',() => {
-    video.currentTime = Number(seek.value);
+    seekTarget = Number(seek.value);
     updateProgress();
+    if(!seekFrame)seekFrame=requestAnimationFrame(()=>{
+      seekFrame=0;
+      if(seekTarget!==null){video.currentTime=seekTarget;seekTarget=null}
+    });
   });
   retry.addEventListener('click',() => loadFilm(index));
   expand.addEventListener('click',fullscreen);
@@ -162,6 +177,7 @@
   });
 
   video.addEventListener('error',handleError);
+  video.addEventListener('loadeddata',()=>{if(video.paused&&video.readyState>=2)screen.dataset.state='paused'});
   video.addEventListener('playing',() => { screen.dataset.state = 'playing'; });
   video.addEventListener('waiting',() => {
     if (!video.paused) screen.dataset.state = 'waiting';

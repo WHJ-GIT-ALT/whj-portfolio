@@ -25,9 +25,27 @@ html:has(body.is-loading){scrollbar-color:transparent #101013;background-color:#
 .site-loader[data-flow="opening"] .loader-turn-sheet{transition-duration:.54s;transition-delay:.12s}
 .site-loader[data-flow="opening"].is-revealing .loader-turn-pattern{transition-duration:.59s;transition-delay:.1s}
 .site-loader[data-flow="opening"].is-revealing .loader-turn-sheet{transition-duration:.53s;transition-delay:0s}
-.site-loader[data-flow="route"] .loader-turn-pattern{transition-duration:.30s}
-.site-loader[data-flow="route"] .loader-turn-sheet{transition-duration:.39s;transition-delay:.04s}
-.site-loader[data-flow="route"].is-revealing .loader-turn-pattern{transition-duration:.43s;transition-delay:.025s}
-.site-loader[data-flow="route"].is-revealing .loader-turn-sheet{transition-duration:.38s;transition-delay:0s}
+.site-loader[data-flow="route"] .loader-turn-pattern{transition-duration:.16s}
+.site-loader[data-flow="route"] .loader-turn-sheet{transition-duration:.195s;transition-delay:.015s}
+.site-loader[data-flow="route"].is-revealing .loader-turn-pattern{transition-duration:.22s;transition-delay:.015s}
+.site-loader[data-flow="route"].is-revealing .loader-turn-sheet{transition-duration:.19s;transition-delay:0s}
 
 @media(max-width:600px){.loader-turn-pattern{background-size:100% 100%,200px 200px}.loader-turn-sheet{border-radius:42px 0 0 42px}}
+
+.site-loader[data-flow="route"].is-revealing::before{animation-duration:.21s}
+.site-loader[data-flow="route"].is-turning>svg{transition-duration:.13s}
+
+/* Give feedback on contact, even while a new document is in flight. */
+:where(a[href],button,[role="button"]){touch-action:manipulation;-webkit-tap-highlight-color:#89e3a128}
+:is(a[href],button,[role="button"]):active:not(.relic,.eye-trigger,.zip-tab){
+  opacity:.73;scale:.96;transition-duration:0s!important
+}
+a[data-whj-pending]{opacity:.76;cursor:progress!important}
+a[data-whj-pending]::before{
+  content:"";position:absolute;bottom:0;left:8%;right:8%;height:2px;
+  background:linear-gradient(90deg,transparent,#b1ffc6,transparent) 100% 0/200% 100%;
+  animation:whj-pending .7s linear infinite;pointer-events:none
+}
+@keyframes whj-pending{to{background-position:-100% 0}}
+.topbar nav a{display:inline-flex;align-items:center;min-height:42px}
+@media (prefers-reduced-motion:reduce){a[data-whj-pending]::before{animation:none}}

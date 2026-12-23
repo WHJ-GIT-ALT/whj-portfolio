@@ -51,7 +51,7 @@ function view(name,animate=true){
   for(const panel of dock.querySelectorAll('[data-screen]'))panel.hidden=panel!==target;
   dock.querySelector('.zip-center').scrollTop=0;
   if(!animate)return;
-  if(!reduce.matches)target.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:175,easing:'ease-out'});
+  if(!reduce.matches)target.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:120,easing:'ease-out'});
   target.querySelector('a,button').focus({preventScroll:true});
 }
 dock.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>view(button.dataset.go)));
@@ -135,7 +135,7 @@ async function toggle(open,amount=0,screen='main'){
     {transform:shift(-height-48)}
   ];
   if(!reduce.matches){
-    const duration=open?580:470;
+    const duration=open?350:275;
     const overshoot=Math.min(6,start*.08);
     const pull=tab.animate([
       {transform:shift(start),easing:'cubic-bezier(.23,.55,.24,1)'},
@@ -176,7 +176,7 @@ function endDrag(event,cancelled=false){
   if(moved&&!reduce.matches){
     busy=true;
     const rest=shift(dock.open?0:-innerHeight-48);
-    sheet.animate([{transform:sheet.style.transform},{transform:rest}],{duration:180,easing:'ease-out'}).finished.then(clear,clear);
+    sheet.animate([{transform:sheet.style.transform},{transform:rest}],{duration:120,easing:'ease-out'}).finished.then(clear,clear);
   }else clear();
 }
 tab.addEventListener('pointerdown',event=>{

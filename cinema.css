@@ -173,3 +173,24 @@ body { margin:0;font-family:system-ui,"Microsoft YaHei",sans-serif;overflow:hidd
   .cinema-stage * { transition:none!important;animation:none!important; }
   .reflected-light { display:none; }
 }
+
+/* Keep playback and touch feedback independent of video startup. */
+.cinema-screen video{transition:opacity .1s linear}
+.cinema-screen[data-state="loading"]{background:#04060a center / contain no-repeat var(--still)}
+.cinema-screen .switch,.transport{transition-duration:.09s}
+.cinema-screen button:active{background-color:#56799788;transition:none}
+.cinema-screen .transport button{min-width:40px;min-height:40px}
+.cinema-screen :is(.seek,button){touch-action:manipulation}
+.cinema-screen .seek{touch-action:none}
+.cinema-screen[data-state="loading"]:not(.playing) video{pointer-events:auto}
+.cinema-screen:fullscreen{container-type:inline-size}
+@media (max-width:640px) and (orientation:portrait){
+  .auditorium{width:143vw}
+}
+@container (max-width:520px){
+  .cinema-screen .transport button{min-width:36px;min-height:36px}
+  .transport{background:linear-gradient(transparent,#000c 52%)}
+  .time{font-size:10px}
+}
+@container (max-width:370px){.transport .time{display:none}}
+@media(prefers-reduced-motion:reduce){.cinema-screen video,.switch,.transport{transition:none}}

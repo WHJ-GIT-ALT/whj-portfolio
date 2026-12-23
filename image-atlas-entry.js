@@ -20,8 +20,8 @@
     for (const [rel,href] of [
       ['prefetch',link.href],
       ['prefetch','image-atlas.css?v=flow-6'],
-      ['modulepreload','image-atlas.js?v=flow-6'],
-      ['modulepreload','atlas-picture-viewer.js?v=atlas-image-only-2'],
+      ['modulepreload','image-atlas.js?v=quick-hd-1'],
+      ['modulepreload','atlas-picture-viewer.js?v=quick-hd-1'],
     ]) {
       const resource = document.createElement('link');
       resource.rel = rel;
